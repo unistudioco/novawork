@@ -10,7 +10,7 @@ import { ic } from '../lib/icons.js';
 import { __, _n, sprintf } from '../lib/i18n.js';
 import { esc, DAY } from '../lib/format.js';
 import { get, post, del } from '../lib/api.js';
-import { isPhone, lockBgScroll, unlockBgScroll, sheetOut, placeInd, toast } from '../lib/ui.js';
+import { isPhone, isRtl, lockBgScroll, unlockBgScroll, sheetOut, placeInd, toast } from '../lib/ui.js';
 import { store, iso, todayISO, parse, size } from './model.js';
 import { enhance } from './select.js';
 import { msgHTML } from './editors.js';
@@ -64,8 +64,12 @@ function apply() {
 		}
 	}
 	const dock = $( 'nw-chat-dock' );
+	// The dock side is stored as written ("left"/"right"); the mirrored
+	// stylesheet swaps them in a right-to-left language (1.4.0), so the label
+	// names the side the member sees. The arrow mirrors with the layout.
+	const seenLeft = isRtl() ? pos.mode === 'right' : pos.mode === 'left';
 	dock.innerHTML = ic( pos.mode === 'left' ? 'arrow-right' : 'arrow-left', 16 );
-	dock.setAttribute( 'aria-label', pos.mode === 'left' ? __( 'Dock on the right', 'novawork' ) : __( 'Dock on the left', 'novawork' ) );
+	dock.setAttribute( 'aria-label', seenLeft ? __( 'Dock on the right', 'novawork' ) : __( 'Dock on the left', 'novawork' ) );
 	dock.title = dock.getAttribute( 'aria-label' );
 	dock.hidden = isPhone();
 	setTimeout( () => document.querySelectorAll( '.nw-tabs' ).forEach( ( n ) => placeInd( n, true ) ), 320 );
@@ -385,8 +389,11 @@ function wireDrag() {
 		pos.y = e.clientY - d.dy;
 		chat.style.left = Math.min( Math.max( 8, pos.x ), window.innerWidth - 368 ) + 'px';
 		chat.style.top = Math.min( Math.max( 8, pos.y ), window.innerHeight - 120 ) + 'px';
-		L.classList.toggle( 'nw-on', e.clientX < 96 );
-		R.classList.toggle( 'nw-on', e.clientX > window.innerWidth - 96 );
+		// The snap zones swap sides with the layout (right to left: L is drawn on the right).
+		const nearLeft = e.clientX < 96;
+		const nearRight = e.clientX > window.innerWidth - 96;
+		L.classList.toggle( 'nw-on', isRtl() ? nearRight : nearLeft );
+		R.classList.toggle( 'nw-on', isRtl() ? nearLeft : nearRight );
 	} );
 	const end = () => {
 		if ( ! d ) {

@@ -206,7 +206,7 @@ Once the app has started it fires `nw:ready` on `window`; the same object stays 
 - `addPanel( { id, title, style: 'docked', render( body ), onOpen( body ), onClose() } )`: a window like the team chat. On wide screens it docks on the right or left and the page makes room (on the other side when the team chat is docked there; a button swaps sides); below 1100px it floats in a corner; on phones it is a bottom sheet. `render()` draws it once and its content stays (a conversation keeps its place); `onOpen()` runs at each open. `closePanel( id )` and `isPanelOpen( id )` work for both styles.
 - `addLauncher( { id, label, icon | svg, key, onClick } )`: a round button in the bottom-right corner, which moves left of a window docked on the right and hides under dialogs; on phones it is a button in the header instead. It returns `{ setBadge( number | true | 0 ), setHidden( bool ), remove() }`; `key` shows a shortcut in its tooltip.
 - `addShortcut( { key, label, run } )`: a one-letter key with the app's own rules (never while typing, with a modifier or with a dialog open). The app's keys (`/`, `N`, `T`) are refused; it returns a function that removes it.
-- `renderText( { text, mentions, refs } )`: a message's text as HTML, with @mentions and /links drawn as in the team chat (a link opens its item).
+- `renderText( { text, mentions, refs } )`: a message's text as HTML, with @mentions and /links drawn as in the team chat (a link opens its item). Put it in an element with `dir="auto"` (1.4.0), as NovaWork does, so it reads right in right-to-left workspaces.
 - `sync()` (1.4.0): fetch what changed now instead of at the next poll, for example after an add-on created items through the write API, so links to them resolve at once. It returns a promise.
 
 Decisions can name an agent in "Who decides" (`ownerAgent`): the agent gives its advice and the person who opened the decision records it (administrators once that person is no longer a member). Agents appear in the @ suggestions in chat and comments.
@@ -222,6 +222,8 @@ For its behaviour, make the page's script depend on `novawork-admin-kit` (`Asset
 ### Your own Vite build (1.3.0)
 
 An add-on built like NovaWork (Vite root `assets/src`, output `assets/dist` with `manifest.json`) registers each entry with `NovaWork\App\Assets::register_bundle( $handle, array( 'path' => …, 'url' => …, 'entry' => 'js/addon.js', 'domain' => 'your-domain', 'deps' => array(), 'dev' => '' ) )`: the script loads as an ES module, its CSS under the same handle, and its strings get their translations. For those, add NovaWork's `vite-i18n-map.js` plugin to your Vite config (it writes `assets/dist/i18n.json`) and keep the JSON files in your `languages` folder. With `dev` set to a Vite dev server, the entry loads from it.
+
+Right-to-left (1.4.0): add NovaWork's `vite-rtl.js` plugin too (`rtl( { extra: { entry: 'path/to/hand-fixes-rtl.css' } } )`, with `rtlcss` as a dev dependency). It writes a mirrored `<name>-rtl.css` beside each stylesheet, and `register_bundle()` then adds `wp_style_add_data( $handle, 'rtl', 'replace' )`, so WordPress loads the mirrored file on a right-to-left site. Text people write (titles, messages, what you draw with `renderText()`) belongs in an element with `dir="auto"`, so it keeps its own direction inside either layout.
 
 ### Team feed
 

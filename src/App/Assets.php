@@ -65,6 +65,15 @@ final class Assets {
 	public const FONTS_URL = 'https://api.fontshare.com/v2/css?f%5B%5D=satoshi@400,500,700&f%5B%5D=supreme@400,500,700,800&display=swap';
 
 	/**
+	 * The Arabic fonts (IBM Plex Sans Arabic, Noto Sans Arabic; OFL), bundled
+	 * in assets/fonts with an Arabic unicode-range: browsers fetch them from
+	 * this site only when Arabic text is on the page. Nothing outside.
+	 *
+	 * @since 1.4.0
+	 */
+	public const ARABIC_FONTS = 'novawork-fonts-arabic';
+
+	/**
 	 * Script and style handles add-ons enqueued on novawork_app_enqueue.
 	 *
 	 * @var array{scripts: list<string>, styles: list<string>}
@@ -87,6 +96,7 @@ final class Assets {
 	public static function register(): void {
 		self::register_bundle( self::SCRIPT, self::own( 'js/app.js' ) );
 		wp_register_style( self::FONTS, self::FONTS_URL, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Fontshare versions its own files.
+		self::register_arabic_fonts();
 	}
 
 	/**
@@ -97,6 +107,30 @@ final class Assets {
 		self::register_bundle( self::ADMIN_SCRIPT, self::own( 'js/settings.js' ) );
 		self::register_bundle( self::ADMIN_KIT, self::own( 'js/admin-kit.js' ) );
 		wp_register_style( self::FONTS, self::FONTS_URL, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Fontshare versions its own files.
+		self::register_arabic_fonts();
+	}
+
+	/**
+	 * The Arabic fonts' @font-face rules: a static file beside the fonts (not
+	 * built, so it is never mirrored or copied twice).
+	 */
+	private static function register_arabic_fonts(): void {
+		wp_register_style( self::ARABIC_FONTS, plugins_url( 'assets/fonts/arabic.css', NOVAWORK_FILE ), array(), NOVAWORK_VERSION );
+	}
+
+	/**
+	 * Load a style's right-to-left copy on a right-to-left site, when the
+	 * build wrote one beside it (vite-rtl.js: app-1a2b.css → app-1a2b-rtl.css).
+	 *
+	 * @since 1.4.0
+	 *
+	 * @param string $handle Style handle.
+	 * @param string $file   The built CSS file's path on disk.
+	 */
+	private static function rtl( string $handle, string $file ): void {
+		if ( file_exists( substr( $file, 0, -4 ) . '-rtl.css' ) ) {
+			wp_style_add_data( $handle, 'rtl', 'replace' );
+		}
 	}
 
 	/**
@@ -148,8 +182,12 @@ final class Assets {
 			foreach ( array_slice( $css, 1 ) as $i => $file ) {
 				$extra[] = $handle . '-' . ( $i + 1 );
 				wp_register_style( end( $extra ), $base . $file, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The file name carries a content hash.
+				self::rtl( end( $extra ), $path . 'assets/dist/' . $file );
 			}
 			wp_register_style( $handle, $css ? $base . $css[0] : false, $extra, null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- The file name carries a content hash.
+			if ( $css ) {
+				self::rtl( $handle, $path . 'assets/dist/' . $css[0] );
+			}
 			$name = (string) ( $built['name'] ?? pathinfo( $entry, PATHINFO_FILENAME ) );
 		}
 		wp_script_add_data( $handle, 'novawork_module', true );
@@ -184,7 +222,7 @@ final class Assets {
 	 * @return list<string>
 	 */
 	public static function admin_styles(): array {
-		return Settings::get( 'load_fontshare' ) ? array( self::FONTS, self::ADMIN_STYLE ) : array( self::ADMIN_STYLE );
+		return Settings::get( 'load_fontshare' ) ? array( self::FONTS, self::ARABIC_FONTS, self::ADMIN_STYLE ) : array( self::ARABIC_FONTS, self::ADMIN_STYLE );
 	}
 
 	/**
@@ -220,7 +258,7 @@ final class Assets {
 	 * @return list<string>
 	 */
 	public static function styles(): array {
-		$handles = array( self::STYLE );
+		$handles = array( self::ARABIC_FONTS, self::STYLE );
 		if ( Settings::get( 'load_fontshare' ) ) {
 			array_unshift( $handles, self::FONTS );
 		}

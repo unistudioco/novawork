@@ -76,7 +76,7 @@ final class Away {
 		}
 		$note = sanitize_text_field( $note );
 		if ( mb_strlen( $note ) > self::NOTE_MAX ) {
-			return new WP_Error( 'novawork_too_long', sprintf( /* translators: %d: a number of characters. */ __( 'The note can be %d characters at most.', 'novawork' ), self::NOTE_MAX ), array( 'status' => 400 ) );
+			return new WP_Error( 'novawork_too_long', sprintf( /* translators: %d: a number of characters. */ _n( 'The note can be %d character at most.', 'The note can be %d characters at most.', self::NOTE_MAX, 'novawork' ), self::NOTE_MAX ), array( 'status' => 400 ) );
 		}
 		$before = self::get( $user_id );
 		update_user_meta(

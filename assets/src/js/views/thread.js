@@ -87,7 +87,7 @@ export function quoteHTML( m ) {
 		return `<span class="nw-quote nw-gone">${ ic( 'arrow-bend-up-left', 13 ) }<span>${ esc( kindOf( m ) === 'comment' ? __( 'The comment this replied to was deleted.', 'novawork' ) : __( 'The message this replied to was deleted.', 'novawork' ) ) }</span></span>`;
 	}
 	const text = plainText( o ) || __( 'A file', 'novawork' );
-	return `<button type="button" class="nw-quote" data-tact="jump" data-to="${ Number( m.replyTo ) }" aria-label="${ esc( sprintf( /* translators: %s: a person's name. */ __( 'Go to the message from %s', 'novawork' ), authorName( o ) ) ) }">${ ic( 'arrow-bend-up-left', 13 ) }<b>${ esc( authorName( o ) ) }</b><span>${ esc( text ) }</span></button>`;
+	return `<button type="button" class="nw-quote" data-tact="jump" data-to="${ Number( m.replyTo ) }" aria-label="${ esc( sprintf( /* translators: %s: a person's name. */ __( 'Go to the message from %s', 'novawork' ), authorName( o ) ) ) }">${ ic( 'arrow-bend-up-left', 13 ) }<b dir="auto">${ esc( authorName( o ) ) }</b><span dir="auto">${ esc( text ) }</span></button>`;
 }
 
 /**
@@ -173,7 +173,7 @@ export function wireThread( o ) {
 		const txt = el.querySelector( '.nw-txt' );
 		const box = document.createElement( 'div' );
 		box.className = 'nw-edit';
-		box.innerHTML = `<label class="nw-vh" for="nw-edit-in">${ esc( __( 'Edit message', 'novawork' ) ) }</label><textarea class="nw-input nw-grow" id="nw-edit-in" rows="1" maxlength="2000"></textarea><div class="nw-edit-foot"><span>${ esc(
+		box.innerHTML = `<label class="nw-vh" for="nw-edit-in">${ esc( __( 'Edit message', 'novawork' ) ) }</label><textarea class="nw-input nw-grow" id="nw-edit-in" dir="auto" rows="1" maxlength="2000"></textarea><div class="nw-edit-foot"><span>${ esc(
 			__( 'Enter to save · Esc to cancel', 'novawork' )
 		) }</span><button type="button" class="nw-btn nw-ghost nw-sm" data-tact="edit-cancel">${ esc( __( 'Cancel', 'novawork' ) ) }</button><button type="button" class="nw-btn nw-primary nw-sm" data-tact="edit-save">${ esc( __( 'Save', 'novawork' ) ) }</button></div>`;
 		if ( txt ) {

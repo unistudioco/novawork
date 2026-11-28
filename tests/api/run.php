@@ -1514,6 +1514,30 @@ try {
 	remove_action( 'novawork_task_created', $wi_hook, 10 );
 	remove_filter( 'novawork_agents', $agent_filter );
 
+	$t->section( 'Right-to-left and Arabic (1.4.0)' );
+	// The Arabic stacks are tokens.css's own with one family added second, never edited apart.
+	$stack = static function ( string $file, string $var ): string {
+		preg_match( '/' . preg_quote( $var, '/' ) . ':\s*([^;]+);/', (string) file_get_contents( NOVAWORK_PATH . 'assets/src/css/' . $file ), $m );
+		return trim( $m[1] ?? '' );
+	};
+	foreach ( array( '--nw-font-head' => 'IBM Plex Sans Arabic', '--nw-font-body' => 'Noto Sans Arabic' ) as $var => $arabic ) {
+		$token   = $stack( 'tokens.css', $var );
+		$restate = $stack( 'arabic.css', $var );
+		$parts   = array_map( 'trim', explode( ',', $restate ) );
+		$t->ok( '' !== $token && '"' . $arabic . '"' === ( $parts[1] ?? '' ) && $token === implode( ', ', array_merge( array( $parts[0] ), array_slice( $parts, 2 ) ) ), $var . ' is tokens.css’s stack with “' . $arabic . '” second', array( $token, $restate ) );
+	}
+	// Each built stylesheet with a right-to-left copy gets it on a right-to-left site; the Arabic fonts are local.
+	NovaWork\App\Assets::register();
+	$app_css = wp_styles()->registered[ NovaWork\App\Assets::STYLE ] ?? null;
+	$rtl_on  = $app_css && 'replace' === ( $app_css->extra['rtl'] ?? '' );
+	$rtl_file = NOVAWORK_PATH . 'assets/dist/assets/' . preg_replace( '/\.css$/', '-rtl.css', basename( (string) wp_parse_url( (string) ( $app_css->src ?? '' ), PHP_URL_PATH ) ) );
+	$t->ok( $rtl_on && file_exists( $rtl_file ), 'register_bundle() adds the rtl data, and the build wrote the -rtl.css beside the stylesheet', $app_css ? $app_css->extra : null );
+	$fonts = wp_styles()->registered[ NovaWork\App\Assets::ARABIC_FONTS ] ?? null;
+	$t->ok( $fonts && str_starts_with( (string) $fonts->src, plugins_url( 'assets/fonts/', NOVAWORK_FILE ) ) && in_array( NovaWork\App\Assets::ARABIC_FONTS, NovaWork\App\Assets::styles(), true ) && in_array( NovaWork\App\Assets::ARABIC_FONTS, NovaWork\App\Assets::admin_styles(), true ), 'the Arabic fonts load from this site, in the app and on the settings screen' );
+	$face = (string) file_get_contents( NOVAWORK_PATH . 'assets/fonts/arabic.css' );
+	preg_match_all( '/url\("([^"]+)"\)/', $face, $urls );
+	$t->ok( 4 === count( $urls[1] ) && ! array_filter( $urls[1], static fn( $u ) => str_contains( $u, '//' ) || ! file_exists( NOVAWORK_PATH . 'assets/fonts/' . $u ) ) && 4 === substr_count( $face, 'unicode-range: U+0600-06FF' ), 'each @font-face points at a bundled file and is limited to Arabic text', $urls[1] );
+
 	$t->section( 'Away until… (1.3.0)' );
 	$away_heard = array();
 	$on_away    = static function ( $u, $now, $before, $by ) use ( &$away_heard ) {

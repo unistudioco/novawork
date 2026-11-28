@@ -56,7 +56,7 @@ export function msgHTML( m, q, opts ) {
 	const av = agent ? agentAvatar( m.agent ) : avatar( m.by );
 	const edited = m.editedAt ? `<span class="nw-edited">${ esc( __( 'edited', 'novawork' ) ) }</span>` : '';
 	return `<div class="nw-msg" data-mid="${ Number( m.id ) }" data-kind="${ kindOf( m ) }">${ av }<div class="nw-mwho">${ esc( name ) }<time>${ esc( when ) }</time>${ edited }</div>${ quoteHTML( m ) }${
-		m.text ? `<div class="nw-txt">${ richText( m, q || '' ) }</div>` : ''
+		m.text ? `<div class="nw-txt" dir="auto">${ richText( m, q || '' ) }</div>` : ''
 	}${ files ? `<div class="nw-files">${ files }</div>` : '' }${ withActs ? actsHTML( m ) : '' }</div>`;
 }
 
@@ -67,7 +67,7 @@ function commentBox( kind, id ) {
 	}</div>` +
 		`<div class="nw-tstatus" id="nw-cmt-status" role="status" aria-live="polite" hidden></div>` +
 		`<div class="nw-replying" id="nw-cmt-reply" hidden></div>` +
-		`<div class="nw-cmt-in"><label for="nw-cmt-in" class="nw-vh">${ esc( __( 'Comment', 'novawork' ) ) }</label><textarea class="nw-input nw-grow" id="nw-cmt-in" rows="1" maxlength="2000" enterkeyhint="send" placeholder="${ esc( __( 'Write a comment', 'novawork' ) ) }"></textarea><button class="nw-btn" type="button" data-cmt="1" aria-label="${ esc( __( 'Send comment', 'novawork' ) ) }">${ ic( 'paper-plane-right', 15 ) }</button></div></div>`;
+		`<div class="nw-cmt-in"><label for="nw-cmt-in" class="nw-vh">${ esc( __( 'Comment', 'novawork' ) ) }</label><textarea class="nw-input nw-grow" id="nw-cmt-in" dir="auto" rows="1" maxlength="2000" enterkeyhint="send" placeholder="${ esc( __( 'Write a comment', 'novawork' ) ) }"></textarea><button class="nw-btn" type="button" data-cmt="1" aria-label="${ esc( __( 'Send comment', 'novawork' ) ) }">${ ic( 'paper-plane-right', 15 ) }</button></div></div>`;
 }
 
 /**
@@ -202,7 +202,7 @@ export function openTask( id, defaults ) {
 	const ro = !! id && ! canEditTask( t );
 	openDialog(
 		ro ? __( 'Task', 'novawork' ) : id ? __( 'Edit task', 'novawork' ) : __( 'New task', 'novawork' ),
-		`<div class="nw-field"><label for="nw-f-title" class="nw-vh">${ L( __( 'Task', 'novawork' ) ) }</label><input class="nw-input nw-big" id="nw-f-title" name="title" required maxlength="200" autofocus value="${ esc( t.title ) }" placeholder="${ L( __( 'What needs to happen?', 'novawork' ) ) }"></div>` +
+		`<div class="nw-field"><label for="nw-f-title" class="nw-vh">${ L( __( 'Task', 'novawork' ) ) }</label><input class="nw-input nw-big" id="nw-f-title" dir="auto" name="title" required maxlength="200" autofocus value="${ esc( t.title ) }" placeholder="${ L( __( 'What needs to happen?', 'novawork' ) ) }"></div>` +
 			`<div class="nw-tabs nw-seg nw-full" role="radiogroup" aria-label="${ L( __( 'Status', 'novawork' ) ) }"><span class="nw-ind" aria-hidden="true"></span>${ STATUSES()
 				.map( ( s ) => `<label class="nw-tab nw-s-${ s.key }${ s.key === t.status ? ' nw-on' : '' }"><input type="radio" name="status" value="${ s.key }"${ s.key === t.status ? ' checked' : '' }><span class="nw-sdot"></span>${ L( s.label ) }</label>` )
 				.join( '' ) }</div>` +
@@ -214,7 +214,7 @@ export function openTask( id, defaults ) {
 			`<div class="nw-field"><span class="nw-flabel">${ L( __( 'Assigned to', 'novawork' ) ) }</span><div class="nw-assign">${ people()
 				.map( ( p ) => `<label><input type="checkbox" name="assignees" value="${ p.id }"${ has( t, p.id ) ? ' checked' : '' }><span>${ avatar( p.id ) }${ esc( p.name ) }</span></label>` )
 				.join( '' ) }</div></div>` +
-			`<div class="nw-field"><label for="nw-f-notes">${ L( __( 'Notes', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-f-notes" name="notes" maxlength="4000" placeholder="${ L( __( 'Links, context, what done looks like', 'novawork' ) ) }">${ esc( t.notes || '' ) }</textarea></div>` +
+			`<div class="nw-field"><label for="nw-f-notes">${ L( __( 'Notes', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-f-notes" dir="auto" name="notes" maxlength="4000" placeholder="${ L( __( 'Links, context, what done looks like', 'novawork' ) ) }">${ esc( t.notes || '' ) }</textarea></div>` +
 			subtasksField( id ? t : null ) +
 			( id
 				? `<div class="nw-field"><span class="nw-flabel">${ L( __( 'Time tracked', 'novawork' ) ) }</span><div style="display:flex;align-items:center;gap:10px"><b class="nw-tnum" style="font:700 15px var(--nw-font-head)">${ esc( dur( spent ) ) }</b><span style="color:var(--nw-faint);font-size:12.5px">${ L( __( 'across all sessions', 'novawork' ) ) }</span></div></div><div class="nw-dlg-sep"></div>` +
@@ -281,8 +281,8 @@ export function openProject( id ) {
 	];
 	openDialog(
 		ro ? __( 'Project', 'novawork' ) : id ? __( 'Edit project', 'novawork' ) : __( 'New project', 'novawork' ),
-		`<div class="nw-field"><label for="nw-p-name" class="nw-vh">${ L( __( 'Name', 'novawork' ) ) }</label><input class="nw-input nw-big" id="nw-p-name" name="name" required maxlength="80" autofocus value="${ esc( p.name ) }" placeholder="${ L( __( 'Project name', 'novawork' ) ) }"></div>` +
-			`<div class="nw-field"><label for="nw-p-goal">${ L( __( 'Goal', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-p-goal" name="goal" maxlength="600" placeholder="${ L( __( 'What does done look like?', 'novawork' ) ) }">${ esc( p.goal || '' ) }</textarea></div>` +
+		`<div class="nw-field"><label for="nw-p-name" class="nw-vh">${ L( __( 'Name', 'novawork' ) ) }</label><input class="nw-input nw-big" id="nw-p-name" dir="auto" name="name" required maxlength="80" autofocus value="${ esc( p.name ) }" placeholder="${ L( __( 'Project name', 'novawork' ) ) }"></div>` +
+			`<div class="nw-field"><label for="nw-p-goal">${ L( __( 'Goal', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-p-goal" dir="auto" name="goal" maxlength="600" placeholder="${ L( __( 'What does done look like?', 'novawork' ) ) }">${ esc( p.goal || '' ) }</textarea></div>` +
 			`<div class="nw-two"><div class="nw-field"><label for="nw-p-start">${ L( __( 'Start', 'novawork' ) ) }</label><input class="nw-input" id="nw-p-start" type="date" name="start" value="${ esc( p.start || '' ) }"></div><div class="nw-field"><label for="nw-p-target">${ L( __( 'Target', 'novawork' ) ) }</label><input class="nw-input" id="nw-p-target" type="date" name="target" value="${ esc( p.target || '' ) }"></div></div>` +
 			`<div class="nw-two"><div class="nw-field"><label for="nw-p-dead">${ L( __( 'Hard deadline', 'novawork' ) ) }</label><input class="nw-input" id="nw-p-dead" type="date" name="deadline" value="${ esc( p.deadline || '' ) }"></div><div class="nw-field"><label for="nw-p-status">${ L( __( 'Status', 'novawork' ) ) }</label><select id="nw-p-status" data-nw-sel data-block="1" name="status">${ statuses
 				.map( ( s ) => `<option value="${ s[ 0 ] }"${ s[ 0 ] === ( p.status || 'active' ) ? ' selected' : '' }>${ L( s[ 1 ] ) }</option>` )
@@ -401,17 +401,17 @@ export function openDecision( id, decideNow ) {
 	const decider = ro && canDecide( d ) && showAnswer;
 	openDialog(
 		decideNow ? __( 'Record decision', 'novawork' ) : id ? __( 'Edit decision', 'novawork' ) : __( 'New decision', 'novawork' ),
-		`<div class="nw-field"><label for="nw-d-q" class="nw-vh">${ L( __( 'Question', 'novawork' ) ) }</label><input class="nw-input nw-big" id="nw-d-q" name="question" required maxlength="240" ${ decideNow ? '' : 'autofocus ' }value="${ esc( d.question ) }" placeholder="${ L(
+		`<div class="nw-field"><label for="nw-d-q" class="nw-vh">${ L( __( 'Question', 'novawork' ) ) }</label><input class="nw-input nw-big" id="nw-d-q" dir="auto" name="question" required maxlength="240" ${ decideNow ? '' : 'autofocus ' }value="${ esc( d.question ) }" placeholder="${ L(
 			__( 'What needs deciding?', 'novawork' )
 		) }"></div>` +
-			`<div class="nw-field"><label for="nw-d-o">${ L( __( 'Options and context', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-d-o" name="context" maxlength="2000">${ esc( d.context || '' ) }</textarea></div>` +
+			`<div class="nw-field"><label for="nw-d-o">${ L( __( 'Options and context', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-d-o" dir="auto" name="context" maxlength="2000">${ esc( d.context || '' ) }</textarea></div>` +
 			`<div class="nw-two"><div class="nw-field"><label for="nw-d-p">${ L( __( 'Project', 'novawork' ) ) }</label><select id="nw-d-p" data-nw-sel data-block="1" name="projectId">${ projOpts( d.projectId ) }</select></div><div class="nw-field"><label for="nw-d-by">${ L(
 				__( 'Decide by', 'novawork' )
 			) }</label><input class="nw-input" id="nw-d-by" type="date" name="decideBy" value="${ esc( d.decideBy || '' ) }"></div></div>` +
 			`<div class="nw-field"><label for="nw-d-own">${ L( __( 'Who decides', 'novawork' ) ) }</label><select id="nw-d-own" data-nw-sel data-block="1" name="ownerId">${ deciderOpts( d ) }</select></div>` +
 			( ! decideNow && S.settings.decisionVotes !== false
 				? `<label class="nw-checkline"><input type="checkbox" name="voting" value="1" id="nw-d-vote"${ d.voting ? ' checked' : '' }> ${ L( __( 'Ask the team to vote', 'novawork' ) ) }</label>` +
-				  `<div class="nw-field" id="nw-d-opts"${ d.voting ? '' : ' hidden' }><label for="nw-d-ol">${ L( __( 'Options, one per line', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-d-ol" name="options" maxlength="1000" placeholder="${ L(
+				  `<div class="nw-field" id="nw-d-opts"${ d.voting ? '' : ' hidden' }><label for="nw-d-ol">${ L( __( 'Options, one per line', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-d-ol" dir="auto" name="options" maxlength="1000" placeholder="${ L(
 					__( 'Up to eight short options', 'novawork' )
 				) }">${ esc( ( d.options || [] ).map( ( o ) => o.label ).join( '\n' ) ) }</textarea></div>`
 				: '' ) +
@@ -419,7 +419,7 @@ export function openDecision( id, decideNow ) {
 				? `<div class="nw-field"><span class="nw-flabel">${ L( __( 'Team votes', 'novawork' ) ) }</span>${ votesHTML( d, 'pick', true ) }</div>`
 				: '' ) +
 			( showAnswer
-				? `<div class="nw-field"><label for="nw-d-a">${ L( __( 'Decision', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-d-a" name="answer" maxlength="2000" ${ decideNow ? 'autofocus required ' : '' }placeholder="${ L(
+				? `<div class="nw-field"><label for="nw-d-a">${ L( __( 'Decision', 'novawork' ) ) }</label><textarea class="nw-input" id="nw-d-a" dir="auto" name="answer" maxlength="2000" ${ decideNow ? 'autofocus required ' : '' }placeholder="${ L(
 					__( 'What we decided, and why', 'novawork' )
 				) }">${ esc( d.answer || '' ) }</textarea></div>` +
 				  ( id && d.status === 'decided' ? `<label class="nw-checkline"><input type="checkbox" name="reopen" value="1"> ${ L( __( 'Reopen this decision', 'novawork' ) ) }</label>` : '' )

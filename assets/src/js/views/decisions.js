@@ -17,10 +17,10 @@ function card( d ) {
 	const decided = d.status === 'decided';
 	const comments = commentsOf( 'decision', d.id ).length;
 	return (
-		`<article class="nw-dec${ decided ? ' nw-decided' : '' }" data-dec="${ Number( d.id ) }" tabindex="-1"><div class="nw-q">${ esc( d.question ) }</div>` +
+		`<article class="nw-dec${ decided ? ' nw-decided' : '' }" data-dec="${ Number( d.id ) }" tabindex="-1"><div class="nw-q" dir="auto">${ esc( d.question ) }</div>` +
 		( d.context ? `<div class="nw-opts">${ esc( d.context ) }</div>` : '' ) +
 		( d.voting && ( d.options || [] ).length ? votesHTML( d, 'vote', ! decided ) : '' ) +
-		( decided && d.answer ? `<div class="nw-ans">${ esc( d.answer ) }</div>` : '' ) +
+		( decided && d.answer ? `<div class="nw-ans" dir="auto">${ esc( d.answer ) }</div>` : '' ) +
 		`<div class="nw-foot">${ d.ownerId ? avatar( d.ownerId ) : agentOf( d.ownerAgent ) ? agentAvatar( d.ownerAgent ) : '' }${
 			decided
 				? `<span class="nw-due">${ ic( 'check' ) }${ esc( sprintf( /* translators: %s: date. */ __( 'Decided %s', 'novawork' ), d.decidedAt ? fmt( iso( new Date( d.decidedAt ) ), true ) : '' ) ) }</span>`

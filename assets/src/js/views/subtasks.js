@@ -34,7 +34,7 @@ export function subtasksField( t ) {
 	return `<div class="nw-field nw-subtasks-field"><span class="nw-flabel" id="nw-subtasks-label">${ esc( __( 'Subtasks', 'novawork' ) ) }<span class="nw-subtasks-count"></span></span>` +
 		`<div class="nw-pbar nw-subtasks-bar"${ list.length ? '' : ' hidden' }><i></i></div>` +
 		`<ul class="nw-subtasks" id="nw-subtasks" aria-labelledby="nw-subtasks-label"></ul>` +
-		`<div class="nw-subtask-add">${ ic( 'plus', 15 ) }<label for="nw-subtask-in" class="nw-vh">${ esc( __( 'Add a subtask', 'novawork' ) ) }</label><input class="nw-input" id="nw-subtask-in" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="${ esc(
+		`<div class="nw-subtask-add">${ ic( 'plus', 15 ) }<label for="nw-subtask-in" class="nw-vh">${ esc( __( 'Add a subtask', 'novawork' ) ) }</label><input class="nw-input" id="nw-subtask-in" dir="auto" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="${ esc(
 			__( 'Add a subtask', 'novawork' )
 		) }"></div></div>`;
 }
@@ -54,13 +54,13 @@ function rowHTML( s ) {
 		const mine = s.assigneeId === store().me;
 		return `<li class="nw-subtask nw-subtask-ro${ s.done ? ' nw-done' : '' }${ s.assigneeId ? ' nw-has-who' : '' }" data-sid="${ s.id }">` +
 			`<button class="nw-subtask-check" type="button" data-sub="tick" aria-pressed="${ s.done }" aria-label="${ label }"${ mine ? '' : ' disabled' }>${ ic( 'check', 13 ) }</button>` +
-			`<span class="nw-subtask-t">${ esc( s.title ) }</span>` +
+			`<span class="nw-subtask-t" dir="auto">${ esc( s.title ) }</span>` +
 			( s.assigneeId ? `<span class="nw-subtask-by">${ avatar( s.assigneeId ) }</span>` : '' ) +
 			'</li>';
 	}
 	return `<li class="nw-subtask${ s.done ? ' nw-done' : '' }${ s.assigneeId ? ' nw-has-who' : '' }" data-sid="${ s.id }" draggable="true">` +
 		`<button class="nw-subtask-check" type="button" data-sub="tick" aria-pressed="${ s.done }" aria-label="${ label }">${ ic( 'check', 13 ) }</button>` +
-		`<span class="nw-subtask-t" data-sub="edit" tabindex="0" role="button" aria-label="${ esc( sprintf( /* translators: %s: subtask. */ __( 'Rename %s', 'novawork' ), s.title ) ) }">${ esc( s.title ) }</span>` +
+		`<span class="nw-subtask-t" dir="auto" data-sub="edit" tabindex="0" role="button" aria-label="${ esc( sprintf( /* translators: %s: subtask. */ __( 'Rename %s', 'novawork' ), s.title ) ) }">${ esc( s.title ) }</span>` +
 		`<select class="nw-subtask-who" data-nw-sel data-right="1" data-sub="who" aria-label="${ esc( sprintf( /* translators: %s: subtask. */ __( 'Who does %s', 'novawork' ), s.title ) ) }">${ who }</select>` +
 		`<button class="nw-iconbtn nw-xs nw-subtask-x" type="button" data-sub="remove" aria-label="${ esc( sprintf( /* translators: %s: subtask. */ __( 'Remove %s', 'novawork' ), s.title ) ) }">${ ic( 'x', 14 ) }</button></li>`;
 }

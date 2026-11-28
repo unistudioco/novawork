@@ -220,7 +220,7 @@ function body( S, range, tWho ) {
 		? `<div class="nw-panel" style="margin-top:14px"><h3>${ esc( __( 'By person', 'novawork' ) ) }<span>${ esc( dur( total ) ) }</span></h3>${ people()
 			.map( ( p ) => {
 				const ms = es.filter( ( e ) => e.by === p.id ).reduce( ( a, e ) => a + e.ms, 0 );
-				return `<div class="nw-hbar" style="--nw-c:${ col( p.color ) }"><div class="nw-nm">${ presAvatar( p.id ) }<span>${ esc( p.name ) }</span></div><span class="nw-v">${ esc( dur( ms ) ) }</span><div class="nw-track"><i style="width:${
+				return `<div class="nw-hbar" style="--nw-c:${ col( p.color ) }"><div class="nw-nm">${ presAvatar( p.id ) }<span dir="auto">${ esc( p.name ) }</span></div><span class="nw-v">${ esc( dur( ms ) ) }</span><div class="nw-track"><i style="width:${
 					total ? ( ( ms / total ) * 100 ).toFixed( 1 ) : 0
 				}%"></i></div></div>`;
 			} )
@@ -274,7 +274,7 @@ function body( S, range, tWho ) {
 						const t = task( e.taskId );
 						const d = new Date( e.s );
 						const when = iso( d ) === todayISO() ? d.toLocaleTimeString( L, { hour: '2-digit', minute: '2-digit' } ) : fmt( iso( d ) );
-						return `<div class="nw-row">${ avatar( e.by ) }<span class="nw-grow" data-act="edit-task" data-id="${ e.taskId }">${ esc( t ? t.title : __( 'Deleted task', 'novawork' ) ) }</span><span class="nw-due">${ esc(
+						return `<div class="nw-row">${ avatar( e.by ) }<span class="nw-grow" dir="auto" data-act="edit-task" data-id="${ e.taskId }">${ esc( t ? t.title : __( 'Deleted task', 'novawork' ) ) }</span><span class="nw-due">${ esc(
 							when
 						) }</span><span class="nw-tstat">${ e.live ? `<span data-since="${ e.start }"></span>` : esc( dur( e.ms ) ) }</span>${
 							admin ? `<button class="nw-iconbtn nw-xs nw-sess-edit" type="button" data-act="edit-session" data-id="${ e.id }" aria-label="${ esc( __( 'Edit session', 'novawork' ) ) }">${ ic( 'pencil-simple', 14 ) }</button>` : ''

@@ -10,7 +10,7 @@
 import { ic } from '../lib/icons.js';
 import { __, sprintf } from '../lib/i18n.js';
 import { esc, dur } from '../lib/format.js';
-import { placeInd } from '../lib/ui.js';
+import { isRtl, placeInd } from '../lib/ui.js';
 import { serverNow } from '../store.js';
 import { store, projects, tasks, byOrder, parse, iso, todayISO, fmt, col, cpair, avatars } from './model.js';
 
@@ -64,6 +64,10 @@ export function viewRoadmap() {
 			months.push( d );
 		}
 		const W = months.length * pxm;
+		// Right to left (1.4.0; owner): time runs from the right, so every
+		// position is measured from the right edge (the mirrored stylesheet
+		// anchors the rows there too).
+		const side = isRtl() ? 'right' : 'left';
 		const X = ( d ) => {
 			const i = ( d.getFullYear() - min.getFullYear() ) * 12 + d.getMonth() - min.getMonth();
 			const dim = new Date( d.getFullYear(), d.getMonth() + 1, 0 ).getDate();
@@ -76,11 +80,11 @@ export function viewRoadmap() {
 				const q = Math.floor( m.getMonth() / 3 ) + 1;
 				const cur = zoom === 'quarter' ? m.getFullYear() === t0.getFullYear() && q === Math.floor( t0.getMonth() / 3 ) + 1 : iso( m ).slice( 0, 7 ) === curKey;
 				const label = zoom === 'quarter' ? sprintf( /* translators: %d: quarter number, 1-4. */ __( 'Q%d', 'novawork' ), q ) : m.toLocaleDateString( L, { month: 'short' } );
-				return `<div class="nw-mtick${ cur ? ' nw-cur' : '' }" style="left:${ X( m ) }px">${ esc( label ) }<small>${ m.getMonth() === 0 || i === 0 ? m.getFullYear() : '' }</small></div>`;
+				return `<div class="nw-mtick${ cur ? ' nw-cur' : '' }" style="${ side }:${ X( m ) }px">${ esc( label ) }<small>${ m.getMonth() === 0 || i === 0 ? m.getFullYear() : '' }</small></div>`;
 			} )
 			.join( '' );
-		const grid = months.map( ( m ) => `<i class="nw-gl${ zoom === 'quarter' && m.getMonth() % 3 ? ' nw-minor' : '' }" style="left:${ X( m ) }px"></i>` ).join( '' );
-		const curm = zoom === 'month' ? `<i class="nw-curm" style="left:${ X( new Date( t0.getFullYear(), t0.getMonth(), 1 ) ) }px;width:${ pxm }px"></i>` : '';
+		const grid = months.map( ( m ) => `<i class="nw-gl${ zoom === 'quarter' && m.getMonth() % 3 ? ' nw-minor' : '' }" style="${ side }:${ X( m ) }px"></i>` ).join( '' );
+		const curm = zoom === 'month' ? `<i class="nw-curm" style="${ side }:${ X( new Date( t0.getFullYear(), t0.getMonth(), 1 ) ) }px;width:${ pxm }px"></i>` : '';
 		const rows = ps
 			.map( ( p ) => {
 				const s0 = parse( p.start ) || parse( p.target );
@@ -94,14 +98,14 @@ export function viewRoadmap() {
 					const w = Math.max( X( new Date( e0.getFullYear(), e0.getMonth(), e0.getDate() + 1 ) ) - left, 10 );
 					const lbl = prog + '% · ' + fmt( p.target );
 					const title = sprintf( /* translators: 1: project, 2: start date, 3: target date, 4: percent done. */ __( '%1$s: %2$s to %3$s, %4$d%% done', 'novawork' ), p.name, fmt( p.start, true ), fmt( p.target, true ), prog );
-					bar = `<div class="nw-tl-bar${ w < 112 ? ' nw-narrow' : '' }" data-act="edit-project" data-id="${ p.id }" style="${ cpair( p.color ) };left:${ left }px;width:${ w }px" title="${ esc( title ) }"><div class="nw-fill" style="width:${ prog }%"></div><span class="nw-lbl">${ esc( lbl ) }</span></div>`;
+					bar = `<div class="nw-tl-bar${ w < 112 ? ' nw-narrow' : '' }" data-act="edit-project" data-id="${ p.id }" style="${ cpair( p.color ) };${ side }:${ left }px;width:${ w }px" title="${ esc( title ) }"><div class="nw-fill" style="width:${ prog }%"></div><span class="nw-lbl">${ esc( lbl ) }</span></div>`;
 					if ( parse( p.deadline ) ) {
-						bar += `<div class="nw-tl-deadline" style="left:${ X( parse( p.deadline ) ) }px" title="${ esc( sprintf( /* translators: %s: date. */ __( 'Hard deadline %s', 'novawork' ), fmt( p.deadline, true ) ) ) }">${ ic( 'flag-banner', 12 ) }</div>`;
+						bar += `<div class="nw-tl-deadline" style="${ side }:${ X( parse( p.deadline ) ) }px" title="${ esc( sprintf( /* translators: %s: date. */ __( 'Hard deadline %s', 'novawork' ), fmt( p.deadline, true ) ) ) }">${ ic( 'flag-banner', 12 ) }</div>`;
 					}
 				}
-				return `<div class="nw-tl-row"><div class="nw-tl-label" data-act="edit-project" data-id="${ p.id }"><span class="nw-dot" style="--nw-c:${ col( p.color ) }"></span><span class="nw-nm">${ esc( p.name ) }</span><small>${ esc( fmt( p.start ) ) } – ${ esc(
+				return `<div class="nw-tl-row"><div class="nw-tl-label" data-act="edit-project" data-id="${ p.id }"><span class="nw-dot" style="--nw-c:${ col( p.color ) }"></span><span class="nw-nm" dir="auto">${ esc( p.name ) }</span><small>${ esc( fmt( p.start ) ) } – ${ esc(
 					fmt( p.target )
-				) }</small></div><div class="nw-tl-track" style="width:${ W }px">${ grid }${ curm }<div class="nw-tl-today-line" style="left:${ X( t0 ) }px"></div>${ bar }</div></div>`;
+				) }</small></div><div class="nw-tl-track" style="width:${ W }px">${ grid }${ curm }<div class="nw-tl-today-line" style="${ side }:${ X( t0 ) }px"></div>${ bar }</div></div>`;
 			} )
 			.join( '' );
 		html +=
@@ -111,7 +115,7 @@ export function viewRoadmap() {
 			]
 				.map( ( [ k, l ] ) => `<button class="nw-tab${ zoom === k ? ' nw-on' : '' }" type="button" role="tab" aria-selected="${ zoom === k }" data-zoom="${ k }">${ esc( l ) }</button>` )
 				.join( '' ) }</div><button class="nw-btn nw-sm" type="button" data-act="tl-today">${ ic( 'calendar-blank', 14 ) }${ esc( __( 'Today', 'novawork' ) ) }</button></div>` +
-			`<div class="nw-timeline-scroll" id="nw-tl-scroll" data-today-x="${ X( t0 ) }" data-zoom="${ zoom }"><div class="nw-timeline"><div class="nw-tl-head"><div class="nw-tl-corner"></div><div class="nw-ticks" style="width:${ W }px">${ ticks }<div class="nw-tl-today" style="left:${ X(
+			`<div class="nw-timeline-scroll" id="nw-tl-scroll" data-today-x="${ X( t0 ) }" data-zoom="${ zoom }"><div class="nw-timeline"><div class="nw-tl-head"><div class="nw-tl-corner"></div><div class="nw-ticks" style="width:${ W }px">${ ticks }<div class="nw-tl-today" style="${ side }:${ X(
 				t0
 			) }px"><span>${ esc( __( 'Today', 'novawork' ) ) }</span></div></div></div>${ rows }</div></div>`;
 	}
@@ -127,7 +131,7 @@ export function viewRoadmap() {
 					const nextUp = ts.filter( ( t ) => t.status === 'now' ).sort( byOrder )[ 0 ] || ts.filter( ( t ) => t.status === 'next' ).sort( byOrder )[ 0 ];
 					const status = p.status || 'active';
 					return (
-						`<article class="nw-proj" data-proj="${ Number( p.id ) }" tabindex="-1" style="--nw-c:${ col( p.color ) }"><header><span class="nw-dot"></span><h3>${ esc( p.name ) }</h3><button class="nw-iconbtn nw-sqbtn" type="button" data-act="edit-project" data-id="${ p.id }" aria-label="${ esc(
+						`<article class="nw-proj" data-proj="${ Number( p.id ) }" tabindex="-1" style="--nw-c:${ col( p.color ) }"><header><span class="nw-dot"></span><h3 dir="auto">${ esc( p.name ) }</h3><button class="nw-iconbtn nw-sqbtn" type="button" data-act="edit-project" data-id="${ p.id }" aria-label="${ esc(
 							sprintf( /* translators: %s: project name. */ __( 'Edit %s', 'novawork' ), p.name )
 						) }">${ ic( 'pencil-simple', 15 ) }</button></header>` +
 						( p.goal ? `<p>${ esc( p.goal ) }</p>` : '' ) +
@@ -160,7 +164,8 @@ export function scrollToToday( smooth ) {
 	}
 	const lw = sc.querySelector( '.nw-tl-corner' ).offsetWidth;
 	const left = Math.max( 0, Number( sc.dataset.todayX ) - ( sc.clientWidth - lw ) * 0.3 );
-	sc.scrollTo( { left, behavior: smooth ? 'smooth' : 'auto' } );
+	// Right to left, the scroll position counts leftwards from 0 (negative).
+	sc.scrollTo( { left: isRtl() ? -left : left, behavior: smooth ? 'smooth' : 'auto' } );
 }
 
 export function wireRoadmap( main, rerender ) {

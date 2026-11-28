@@ -504,7 +504,7 @@ final class Api {
 			return new WP_Error(
 				'novawork_too_long',
 				/* translators: %d: most characters allowed. */
-				sprintf( __( 'Keep it under %d characters.', 'novawork' ), self::MAX_TEXT ),
+				sprintf( _n( 'Keep it under %d character.', 'Keep it under %d characters.', self::MAX_TEXT, 'novawork' ), self::MAX_TEXT ),
 				array( 'status' => 400 )
 			);
 		}

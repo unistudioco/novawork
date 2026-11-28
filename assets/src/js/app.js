@@ -6,6 +6,7 @@
  */
 import Alpine from 'alpinejs';
 import '../css/tokens.css';
+import '../css/arabic.css';
 import '../css/app.css';
 import '../css/additions.css';
 import '../css/tooltip.css';

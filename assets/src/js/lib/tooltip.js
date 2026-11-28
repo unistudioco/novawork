@@ -113,7 +113,9 @@ function place( el ) {
 	tip.style.top = Math.round( top ) + 'px';
 	tip.style.left = Math.round( left ) + 'px';
 	// The arrow points at the element, even when the bubble had to move over.
-	tip.style.setProperty( '--nw-tip-x', Math.round( centre - left ) + 'px' );
+	// Right to left (1.4.0), the mirrored stylesheet measures it from the right.
+	const fromLeft = centre - left;
+	tip.style.setProperty( '--nw-tip-x', Math.round( 'rtl' === window.getComputedStyle( document.documentElement ).direction ? w - fromLeft : fromLeft ) + 'px' );
 	tip.classList.toggle( 'nw-tip-below', below );
 }
 

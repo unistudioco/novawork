@@ -3,7 +3,7 @@
  * today, due soon and open decisions. Ported from the prototype's viewFocus().
  */
 import { ic, icf } from '../lib/icons.js';
-import { __, sprintf } from '../lib/i18n.js';
+import { __, _n, sprintf } from '../lib/i18n.js';
 import { esc, dur, dayStart, longDate, shortTitle } from '../lib/format.js';
 import { serverNow } from '../store.js';
 
@@ -82,7 +82,7 @@ export function viewFocus() {
 	};
 	const slot = ( t ) =>
 		t
-			? `<li class="nw-slot${ r && r.taskId === t.id ? ' nw-run' : '' }" data-drag data-id="${ t.id }">${ checkBtn( t ) }<div class="nw-t" data-act="edit-task" data-id="${ t.id }">${ esc( t.title ) }</div>${ prio( t.priority ) || '<span></span>' }${ tbtn( t ) }${ meta( t ) }</li>`
+			? `<li class="nw-slot${ r && r.taskId === t.id ? ' nw-run' : '' }" data-drag data-id="${ t.id }">${ checkBtn( t ) }<div class="nw-t" dir="auto" data-act="edit-task" data-id="${ t.id }">${ esc( t.title ) }</div>${ prio( t.priority ) || '<span></span>' }${ tbtn( t ) }${ meta( t ) }</li>`
 			: `<li class="nw-slot nw-empty" data-tail>${ ic( 'circle-dashed' ) }<div class="nw-t">${ esc( __( 'Open slot', 'novawork' ) ) }</div><button class="nw-btn nw-sm nw-ghost" type="button" data-act="new-task" data-status="now">${ ic( 'plus', 14 ) }${ esc( __( 'Add', 'novawork' ) ) }</button></li>`;
 
 	const left =
@@ -96,8 +96,8 @@ export function viewFocus() {
 		( mine.length > limit
 			? `<div class="nw-note">${ ic( 'flag-banner' ) }<span>${ esc(
 				three
-					? sprintf( /* translators: %d: tasks in Now. */ __( '%d things in Now. Three at a time works best: drag the rest down to Up next.', 'novawork' ), mine.length )
-					: sprintf( /* translators: 1: tasks in Now, 2: the Now limit. */ __( '%1$d things in Now. %2$d at a time works best: drag the rest down to Up next.', 'novawork' ), mine.length, limit )
+					? sprintf( /* translators: %d: tasks in Now. */ _n( '%d thing in Now. Three at a time works best: drag the rest down to Up next.', '%d things in Now. Three at a time works best: drag the rest down to Up next.', mine.length, 'novawork' ), mine.length )
+					: sprintf( /* translators: 1: tasks in Now, 2: the Now limit. */ _n( '%1$d thing in Now. %2$d at a time works best: drag the rest down to Up next.', '%1$d things in Now. %2$d at a time works best: drag the rest down to Up next.', mine.length, 'novawork' ), mine.length, limit )
 			) }</span></div>`
 			: '' ) +
 		'</section>' +

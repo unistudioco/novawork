@@ -172,12 +172,18 @@ NovaWork keeps the workspace's data in your WordPress database: tasks, projects,
 
 NovaWork works with WordPress's personal data tools (Tools → Export Personal Data and Erase Personal Data), and adds suggested text for your privacy policy to WordPress's policy guide (Settings → Privacy → Policy Guide).
 
+== Credits ==
+
+NovaWork bundles two Arabic typefaces, both under the SIL Open Font License 1.1 (licence files in assets/fonts): IBM Plex Sans Arabic (IBM Corp.) and Noto Sans Arabic (The Noto Project Authors). They are the Arabic subsets Google Fonts publishes, served from your own site; browsers download them only when a page has Arabic text, and nothing is fetched from outside your site at run time.
+
 == Changelog ==
 
 = 1.4.0 =
 * New for developers: an add-on can create and delete projects, tasks, checklist items and decisions through the write API (NovaWork\Api), with the same checks and rights as the app. An agent works on behalf of a member, with that member's rights; what it makes is marked as made by the agent.
 * New for developers: Api::quietly() runs a batch of work without a notification or a team-feed row for each item, so an add-on can tell each person once.
 * New for developers: window.novawork.app.sync() fetches what changed at once, so items an add-on just created show up without waiting for the next sync.
+* New: right-to-left languages and Arabic. The workspace, sign-in page and settings mirror for Arabic, Hebrew and other right-to-left languages, and text people write keeps its own direction (English inside an Arabic workspace, and the other way round). Arabic text uses IBM Plex Sans Arabic and Noto Sans Arabic, bundled with the plugin.
+* New for developers: an add-on built with NovaWork's Vite plugins gets right-to-left copies of its stylesheets, loaded by WordPress on right-to-left sites.
 
 = 1.3.0 =
 * New: "Away until…". Set a holiday or days off from the team menu, with an optional note: your avatar shows a small moon and Team today says "Away until Fri 5 Dec" until the day you pick, then it ends by itself. Administrators can set it for anyone.

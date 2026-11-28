@@ -15,7 +15,7 @@
 import { ic } from './icons.js';
 import { __ } from './i18n.js';
 import { esc } from './format.js';
-import { animatesSheets, isPhone, lockBgScroll, unlockBgScroll, sheetOut, swipeToClose, placeInd } from './ui.js';
+import { animatesSheets, isPhone, isRtl, lockBgScroll, unlockBgScroll, sheetOut, swipeToClose, placeInd } from './ui.js';
 
 const panels = new Map();
 let dlg = null;
@@ -250,7 +250,8 @@ function placeDock( id ) {
 	document.body.classList.add( 'nw-xdocked-' + side );
 	dock.hidden = false;
 	dock.innerHTML = ic( side === 'left' ? 'arrow-right' : 'arrow-left', 16 );
-	dock.setAttribute( 'aria-label', side === 'left' ? __( 'Dock on the right', 'novawork' ) : __( 'Dock on the left', 'novawork' ) );
+	// The label names the side the member sees (the stylesheet mirrors the sides right to left).
+	dock.setAttribute( 'aria-label', ( isRtl() ? side === 'right' : side === 'left' ) ? __( 'Dock on the right', 'novawork' ) : __( 'Dock on the left', 'novawork' ) );
 	setTimeout( () => document.querySelectorAll( '.nw-tabs' ).forEach( ( n ) => placeInd( n, true ) ), 320 );
 }
 

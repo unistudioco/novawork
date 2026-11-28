@@ -55,4 +55,24 @@ if ( '1' === get_option( 'novawork_test_offline' ) ) {
 		add_filter( 'pre_site_transient_' . $transient, static fn() => $fresh( $transient ) );
 	}
 	add_filter( 'automatic_updater_disabled', '__return_true' );
+	// Plugin information (WordPress asks for it to show plugin dependencies,
+	// such as an add-on's "Requires Plugins: novawork") comes from the
+	// installed plugins, not from WordPress.org.
+	add_filter(
+		'plugins_api',
+		static function ( $res, $action, $args ) {
+			if ( 'plugin_information' !== $action || empty( $args->slug ) ) {
+				return $res;
+			}
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+			foreach ( get_plugins() as $file => $plugin ) {
+				if ( dirname( $file ) === $args->slug ) {
+					return (object) array( 'name' => $plugin['Name'], 'slug' => $args->slug, 'version' => $plugin['Version'], 'short_description' => $plugin['Description'], 'icons' => array(), 'requires_plugins' => array() );
+				}
+			}
+			return new WP_Error( 'novawork_test_offline', 'Tests make no request outside the site.' );
+		},
+		10,
+		3
+	);
 }

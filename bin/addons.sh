@@ -7,7 +7,8 @@
 #
 #   bin/addons.sh off    deactivate them; adds them to build/addons-off.txt
 #   bin/addons.sh on     reactivate everything in that file, then remove it,
-#                        and undo an offline test mode left on (bin/offline.sh off)
+#                        and undo an offline test mode or an Arabic site left on
+#                        (bin/offline.sh off, bin/language.sh off)
 #   bin/addons.sh skip   print them as a --skip-plugins value (no change)
 #
 # The file outlives an interrupted run, so the next "on" (or the next run's
@@ -46,8 +47,10 @@ case "${1:-}" in
 			echo "Add-ons back on: $(tr '\n' ' ' < "$STATE")"
 		fi
 		rm -f "$STATE"
-		# An interrupted run can also leave the offline test mode on.
+		# An interrupted run can also leave the offline test mode on, or the
+		# site in Arabic (the right-to-left test).
 		bash "$ROOT/bin/offline.sh" off
+		bash "$ROOT/bin/language.sh" off
 		;;
 	skip)
 		active_addons | paste -sd, -

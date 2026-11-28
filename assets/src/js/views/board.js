@@ -83,7 +83,7 @@ export function viewBoard() {
 						const comments = commentsOf( 'task', t.id ).length;
 						const chip = projChip( t.projectId );
 						const timer = t.status !== 'done' ? tbtn( t ) : '';
-						const title = `<div class="nw-t">${ esc( t.title ) }</div>`;
+						const title = `<div class="nw-t" dir="auto">${ esc( t.title ) }</div>`;
 						// Without a project the title takes the top row beside the timer,
 						// instead of leaving an empty band above it.
 						const top = chip ? `<div class="nw-ctop">${ chip }${ timer }</div>${ title }` : `<div class="nw-ctop nw-ctop-t">${ title }${ timer }</div>`;

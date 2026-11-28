@@ -16,7 +16,7 @@ import { ic } from '../lib/icons.js';
 import { __, sprintf } from '../lib/i18n.js';
 import { esc } from '../lib/format.js';
 import { post } from '../lib/api.js';
-import { isPhone } from '../lib/ui.js';
+import { isPhone, isRtl } from '../lib/ui.js';
 import { store } from './model.js';
 import { closeDialog, isOpen } from './dialog.js';
 
@@ -318,15 +318,18 @@ export function startTour() {
 		frame = requestAnimationFrame( place );
 	};
 	tour.onKey = ( e ) => {
+		// Forward is the reading direction: Right in English, Left in Arabic (1.4.0).
+		const fwd = isRtl() ? 'ArrowLeft' : 'ArrowRight';
+		const back = isRtl() ? 'ArrowRight' : 'ArrowLeft';
 		if ( e.key === 'Escape' ) {
 			e.preventDefault();
 			e.stopPropagation();
 			finish();
-		} else if ( e.key === 'ArrowRight' ) {
+		} else if ( e.key === fwd ) {
 			e.preventDefault();
 			e.stopPropagation();
 			next();
-		} else if ( e.key === 'ArrowLeft' ) {
+		} else if ( e.key === back ) {
 			e.preventDefault();
 			e.stopPropagation();
 			if ( tour && tour.i > 0 ) {

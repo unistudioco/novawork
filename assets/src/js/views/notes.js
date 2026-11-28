@@ -55,7 +55,8 @@ const KIND = {
 	member_joined: [ 'user-plus', 'emerald' ],
 };
 
-const b = ( s ) => `<b>${ esc( s ) }</b>`;
+// Names and titles people wrote keep their own direction inside the sentence.
+const b = ( s ) => `<b dir="auto">${ esc( s ) }</b>`;
 
 function who( id, agent ) {
 	const S = store();
@@ -75,7 +76,8 @@ const plural = ( n ) => sprintf( /* translators: %d: number of days. */ _n( '%d 
 /** ": what was said", or what was shared when a message is files only. */
 function said( d ) {
 	if ( d.excerpt ) {
-		return ': ' + esc( d.excerpt );
+		// What someone wrote keeps its own direction inside the sentence (1.4.0).
+		return ': <span dir="auto">' + esc( d.excerpt ) + '</span>';
 	}
 	const count = Number( d.count ) || ( d.files || [] ).length;
 	if ( ! count ) {

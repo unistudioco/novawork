@@ -327,7 +327,7 @@ export default () => ( {
 	},
 	bellLabel() {
 		const n = this.unreadNotes();
-		return n ? sprintf( /* translators: %d: number of unread notifications. */ __( '%d unread notifications', 'novawork' ), n ) : __( 'Notifications', 'novawork' );
+		return n ? sprintf( /* translators: %d: number of unread notifications. */ _n( '%d unread notification', '%d unread notifications', n, 'novawork' ), n ) : __( 'Notifications', 'novawork' );
 	},
 
 	/* ---------- tracking ---------- */
@@ -570,7 +570,7 @@ export default () => ( {
 			}
 			html += `<div class="nw-nsec">${ esc( label ) }</div>`;
 			items.forEach( ( it ) => {
-				html += `<button type="button" class="nw-qs-item" data-qi="${ this.qsItems.length }">${ ic( it.icon ) }<span class="nw-tt">${ it.html }</span><span class="nw-sub">${ esc( it.sub ) }</span></button>`;
+				html += `<button type="button" class="nw-qs-item" data-qi="${ this.qsItems.length }">${ ic( it.icon ) }<span class="nw-tt" dir="auto">${ it.html }</span><span class="nw-sub">${ esc( it.sub ) }</span></button>`;
 				this.qsItems.push( it );
 			} );
 		} );

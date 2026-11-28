@@ -1,0 +1,13 @@
+/*
+ * Arabic in the font stacks (1.4.0). Satoshi and Supreme have no Arabic
+ * letters, and the system fonts after them do, so an Arabic family has to
+ * come right after the Latin one or the browser would never reach it. The
+ * stacks are restated here instead of editing tokens.css (ported values are
+ * never hand-edited): each is tokens.css's own stack with one family added
+ * second. The API tests fail if the two drift apart. The @font-face rules
+ * live beside the fonts, in assets/fonts/arabic.css.
+ */
+:root {
+  --nw-font-head: "Satoshi", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --nw-font-body: "Supreme", "Noto Sans Arabic", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

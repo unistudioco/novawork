@@ -55,7 +55,7 @@ function openAway( userId ) {
 		`<div class="nw-away-picks">${ picks.map( ( [ value, label ] ) => `<button class="nw-btn nw-sm" type="button" data-away-pick="${ esc( value ) }">${ esc( label ) }</button>` ).join( '' ) }</div>` +
 		`<input class="nw-input" type="date" id="nw-away-until" name="until" required min="${ esc( todayISO() ) }" max="${ esc( dayFrom( 366 ) ) }" value="${ esc( now ? now.until : '' ) }"></div>` +
 		`<div class="nw-field"><label for="nw-away-note">${ esc( __( 'Note (optional)', 'novawork' ) ) }</label>` +
-		`<input class="nw-input" type="text" id="nw-away-note" name="note" maxlength="${ NOTE_MAX }" value="${ esc( now ? now.note : '' ) }" placeholder="${ esc( __( 'Holiday, a day off…', 'novawork' ) ) }"></div>` +
+		`<input class="nw-input" type="text" id="nw-away-note" dir="auto" name="note" maxlength="${ NOTE_MAX }" value="${ esc( now ? now.note : '' ) }" placeholder="${ esc( __( 'Holiday, a day off…', 'novawork' ) ) }"></div>` +
 		`<input type="hidden" name="back" value="">` +
 		`<div class="nw-dlg-actions">${ now ? `<button class="nw-btn nw-ghost" type="submit" data-away-back formnovalidate>${ esc( mine ? __( 'I’m back', 'novawork' ) : __( 'End it', 'novawork' ) ) }</button>` : '' }<span class="nw-sp"></span>` +
 		`<button class="nw-btn nw-ghost" type="submit" value="cancel" formnovalidate>${ esc( __( 'Cancel', 'novawork' ) ) }</button>` +

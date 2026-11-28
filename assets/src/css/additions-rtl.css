@@ -1,0 +1,11 @@
+/*
+ * Right-to-left hand fixes (1.4.0). vite-rtl.js mirrors the built CSS with
+ * rtlcss and appends this file to the app's right-to-left copy only. Each
+ * rule says why a generator couldn't do it. Never loaded on a left-to-right
+ * site.
+ */
+
+/* Icons that point a way (arrows, carets, send, reply) are drawn for left to
+   right; icons.js marks them, and this turns them around. rtlcss can't tell
+   an arrow from a bell. */
+.nw-ic-dir { transform: scaleX(-1); }

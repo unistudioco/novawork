@@ -6,7 +6,7 @@
  * came from a person goes through esc(); icons are bundled SVG.
  */
 import { ic, icf } from '../lib/icons.js';
-import { __, sprintf } from '../lib/i18n.js';
+import { __, _n, sprintf } from '../lib/i18n.js';
 import { esc, initials, DAY } from '../lib/format.js';
 import { serverNow } from '../store.js';
 
@@ -27,7 +27,7 @@ export const STATUSES = () => [
 	{
 		key: 'now',
 		label: __( 'Now', 'novawork' ),
-		hint: nowLimit() === 3 ? __( 'Three at most, per person', 'novawork' ) : sprintf( /* translators: %d: tasks per person. */ __( '%d at most, per person', 'novawork' ), nowLimit() ),
+		hint: nowLimit() === 3 ? __( 'Three at most, per person', 'novawork' ) : sprintf( /* translators: %d: tasks per person. */ _n( '%d at most, per person', '%d at most, per person', nowLimit(), 'novawork' ), nowLimit() ),
 	},
 	{ key: 'next', label: __( 'Next', 'novawork' ), hint: __( 'Ready to start', 'novawork' ) },
 	{ key: 'later', label: __( 'Later', 'novawork' ), hint: __( 'Parked on purpose', 'novawork' ) },
@@ -184,7 +184,7 @@ export function subChip( t ) {
 		return '';
 	}
 	const done = list.filter( ( x ) => x.done ).length;
-	const label = esc( sprintf( /* translators: 1: subtasks done, 2: all subtasks. */ __( '%1$d of %2$d subtasks done', 'novawork' ), done, list.length ) );
+	const label = esc( sprintf( /* translators: 1: subtasks done, 2: all subtasks. */ _n( '%1$d of %2$d subtask done', '%1$d of %2$d subtasks done', list.length, 'novawork' ), done, list.length ) );
 	return `<span class="nw-subtask-n${ done === list.length ? ' nw-all' : '' }" role="img" title="${ label }" aria-label="${ label }">${ ic( 'list-checks' ) }<span aria-hidden="true">${ done }/${ list.length }</span></span>`;
 }
 
@@ -303,7 +303,7 @@ export function votesHTML( d, act, live ) {
 			const n = counts[ o.key ] || 0;
 			const pct = total ? Math.round( ( n / total ) * 100 ) : 0;
 			const who = Object.keys( votes ).filter( ( uid ) => votes[ uid ] === o.key );
-			const label = esc( sprintf( /* translators: 1: option, 2: number of votes. */ __( '%1$s, %2$d votes', 'novawork' ), o.label, n ) );
+			const label = esc( sprintf( /* translators: 1: option, 2: number of votes. */ _n( '%1$s, %2$d vote', '%1$s, %2$d votes', n, 'novawork' ), o.label, n ) );
 			return `<button class="nw-vote${ mine === o.key ? ' nw-on' : '' }" type="button" data-flip="vote-${ d.id }-${ esc( o.key ) }" data-act="${ act }" data-id="${ d.id }" data-opt="${ esc( o.key ) }" aria-pressed="${ mine === o.key }" aria-label="${ label }"${ live ? '' : ' disabled' }><span class="nw-vote-fill" style="width:${ pct }%"></span><span class="nw-vote-lbl">${ esc( o.label ) }</span>${
 				who.length ? `<span class="nw-avs">${ who.map( ( uid ) => avatar( uid ) ).join( '' ) }</span>` : ''
 			}<span class="nw-vote-n">${ n }</span></button>`;

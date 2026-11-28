@@ -16,6 +16,14 @@ export const animatesSheets = () => window.matchMedia( '(max-width: 719px) and (
  * @param {HTMLElement} nav     The .nw-tabs element.
  * @param {boolean}     instant Jump without animating.
  */
+/**
+ * Whether an element is laid out right to left (1.4.0).
+ *
+ * @param {Element} [el] The element (the document by default).
+ * @return {boolean} True in a right-to-left language.
+ */
+export const isRtl = ( el ) => 'rtl' === window.getComputedStyle( el || document.documentElement ).direction;
+
 export function placeInd( nav, instant ) {
 	if ( ! nav ) {
 		return;
@@ -30,7 +38,10 @@ export function placeInd( nav, instant ) {
 	}
 	const isBn = nav.classList.contains( 'nw-bn' );
 	const w = isBn ? 56 : on.offsetWidth;
-	const x = isBn ? on.offsetLeft + ( on.offsetWidth - 56 ) / 2 : on.offsetLeft;
+	const inset = isBn ? ( on.offsetWidth - 56 ) / 2 : 0;
+	// Right-to-left (1.4.0): the indicator is anchored on the right (the
+	// mirrored stylesheet), so it moves left from there.
+	const x = isRtl( nav ) ? -( on.offsetParent.clientWidth - on.offsetLeft - on.offsetWidth + inset ) : on.offsetLeft + inset;
 	ind.style.width = w + 'px';
 	ind.style.transform = `translateX(${ x }px)`;
 	if ( instant ) {

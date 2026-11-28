@@ -302,7 +302,7 @@ Alpine.data( 'nwSettings', () => ( {
 		return String( this.site.home || '' ).replace( /^https?:\/\//, '' );
 	},
 	serverLimit() {
-		return sprintf( /* translators: %d: megabytes. */ __( 'Your server accepts files up to %d MB, so that is the real limit until your host raises it.', 'novawork' ), this.site.serverMaxMb );
+		return sprintf( /* translators: %d: megabytes. */ _n( 'Your server accepts files up to %d MB, so that is the real limit until your host raises it.', 'Your server accepts files up to %d MB, so that is the real limit until your host raises it.', this.site.serverMaxMb, 'novawork' ), this.site.serverMaxMb );
 	},
 	dirty() {
 		return JSON.stringify( this.values ) !== JSON.stringify( this.saved );

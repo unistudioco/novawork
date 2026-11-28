@@ -83,7 +83,7 @@ final class SubtasksController extends Controller {
 			return new WP_Error(
 				'novawork_too_many',
 				/* translators: %d: most subtasks on one task. */
-				sprintf( __( 'A task holds up to %d subtasks. Split the work into another task.', 'novawork' ), SubtaskRepository::MAX_PER_TASK ),
+				sprintf( _n( 'A task holds up to %d subtask. Split the work into another task.', 'A task holds up to %d subtasks. Split the work into another task.', SubtaskRepository::MAX_PER_TASK, 'novawork' ), SubtaskRepository::MAX_PER_TASK ),
 				array( 'status' => 400 )
 			);
 		}
