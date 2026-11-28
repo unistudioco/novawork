@@ -46,7 +46,7 @@ function rowHTML( s ) {
 	const who =
 		`<option data-person data-pid="0" value="0"${ s.assigneeId ? '' : ' selected' }>${ esc( __( 'No one', 'novawork' ) ) }</option>` +
 		people()
-			.map( ( p ) => `<option data-person value="${ p.id }"${ p.id === s.assigneeId ? ' selected' : '' }${ p.id === store().me ? ' data-you' : '' }>${ esc( p.name ) }</option>` )
+			.map( ( p ) => `<option dir="auto" data-person value="${ p.id }"${ p.id === s.assigneeId ? ' selected' : '' }${ p.id === store().me ? ' data-you' : '' }>${ esc( p.name ) }</option>` )
 			.join( '' );
 	if ( current && current.ro ) {
 		// Someone else's task (edit rights, 1.2.0): read only, except ticking

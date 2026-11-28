@@ -165,6 +165,10 @@ final class Route {
 		// The workspace speaks the member's language (Profile → Language), as
 		// wp-admin does; WordPress uses the site's for front-end pages.
 		switch_to_user_locale( get_current_user_id() );
+		// WordPress set the stylesheets' direction from the site's language when
+		// they were registered; the member's may differ (1.4.0: an Arabic member
+		// on an English site got dir="rtl" with the left-to-right stylesheet).
+		wp_styles()->text_direction = is_rtl() ? 'rtl' : 'ltr';
 		Page::render();
 		exit;
 	}

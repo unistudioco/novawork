@@ -47,8 +47,23 @@ export function dayStart( at ) {
 }
 
 /** "Saturday 21 November" in the site's language. */
+/**
+ * The locale for Intl and toLocale*() (1.4.0): Arabic writes Latin digits
+ * (0–9), as WordPress's own Arabic does, so a date in the app reads the same as
+ * one WordPress prints ("15 يناير 2027", not "١٥ يناير ٢٠٢٧").
+ *
+ * @param {string} [locale] A BCP 47 locale, such as "ar" or "fr-FR".
+ * @return {string|undefined} The locale to pass on.
+ */
+export function intlLocale( locale ) {
+	if ( ! locale ) {
+		return undefined;
+	}
+	return /^ar(-|$)/i.test( locale ) && ! /-u-/.test( locale ) ? locale + '-u-nu-latn' : locale;
+}
+
 export function longDate( at, locale ) {
-	return new Date( at ).toLocaleDateString( locale || undefined, { weekday: 'long', day: 'numeric', month: 'long' } );
+	return new Date( at ).toLocaleDateString( intlLocale( locale ), { weekday: 'long', day: 'numeric', month: 'long' } );
 }
 
 /** First three words and an ellipsis; the full title goes in a tooltip. */
@@ -74,5 +89,5 @@ export function ago( at, now, locale ) {
 	if ( d < 7 ) {
 		return sprintf( /* translators: %d: days. */ __( '%dd ago', 'novawork' ), d );
 	}
-	return new Date( at ).toLocaleDateString( locale || undefined, { day: 'numeric', month: 'short' } );
+	return new Date( at ).toLocaleDateString( intlLocale( locale ), { day: 'numeric', month: 'short' } );
 }

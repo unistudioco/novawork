@@ -128,7 +128,7 @@ export function attachComposer( input, { parent, id, seed } ) {
 				( x, i ) =>
 					`<li role="option" id="${ id }-${ i }" data-i="${ i }" aria-selected="${ i === state.act }" class="${ i === state.act ? 'nw-active' : '' }">${
 						x.kind === 'at' ? ( x.agent ? agentAvatar( x.agent ) : avatar( x.id ) ) : ic( REF_ICONS[ x.type ], 16 )
-					}<span class="nw-opt-lbl">${ esc( x.label ) }</span>${ x.kind === 'slash' ? `<small class="nw-ref-kind">${ esc( kinds[ x.type ] ) }</small>` : '' }${
+					}<span dir="auto" class="nw-opt-lbl">${ esc( x.label ) }</span>${ x.kind === 'slash' ? `<small class="nw-ref-kind">${ esc( kinds[ x.type ] ) }</small>` : '' }${
 						x.kind === 'at' && x.id && awayText( x.id, false ) ? `<small class="nw-ref-kind">${ esc( awayText( x.id, false ) ) }</small>` : ''
 					}</li>`
 			)

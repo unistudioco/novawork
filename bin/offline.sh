@@ -7,7 +7,8 @@
 #
 #   bin/offline.sh on          link the fixture, save and switch off avatars and Fontshare
 #   bin/offline.sh outside     print the outside requests noted so far (JSON list)
-#   bin/offline.sh off         undo all of it; says what it undid
+#   bin/offline.sh off         undo all of it (also the plugin information the fixture
+#                              answered, which WordPress caches); says what it undid
 #   bin/offline.sh off --quiet the same, silently (the end of a normal run)
 #
 # The browser run (setup.js, teardown.js) and bin/test-http.sh use it. An
@@ -34,9 +35,9 @@ case "${1:-}" in
 		left="$(wpcli 'echo ( false !== get_option( "novawork_test_offline_saved" ) || false !== get_option( "novawork_test_offline" ) ) ? "yes" : "no";')"
 		[[ -L "$LINK" || -e "$LINK" ]] && left="yes"
 		if [[ "$left" == "yes" ]]; then
-			wpcli '$saved = get_option( "novawork_test_offline_saved" ); if ( is_array( $saved ) ) { update_option( "show_avatars", $saved["show_avatars"] ); $s = (array) get_option( NovaWork\Settings::OPTION, array() ); if ( null === $saved["load_fontshare"] ) { unset( $s["load_fontshare"] ); } else { $s["load_fontshare"] = $saved["load_fontshare"]; } update_option( NovaWork\Settings::OPTION, $s ); } delete_option( "novawork_test_offline_saved" ); delete_option( "novawork_test_offline" ); delete_option( "novawork_test_outside" );' >/dev/null
+			wpcli '$saved = get_option( "novawork_test_offline_saved" ); if ( is_array( $saved ) ) { update_option( "show_avatars", $saved["show_avatars"] ); $s = (array) get_option( NovaWork\Settings::OPTION, array() ); if ( null === $saved["load_fontshare"] ) { unset( $s["load_fontshare"] ); } else { $s["load_fontshare"] = $saved["load_fontshare"]; } update_option( NovaWork\Settings::OPTION, $s ); } delete_option( "novawork_test_offline_saved" ); delete_option( "novawork_test_offline" ); delete_option( "novawork_test_outside" ); delete_site_transient( "wp_plugin_dependencies_plugin_data" ); require_once ABSPATH . "wp-admin/includes/plugin.php"; foreach ( array_keys( get_plugins() ) as $f ) { delete_site_transient( "wp_plugin_dependencies_plugin_timeout_" . dirname( $f ) ); }' >/dev/null
 			rm -f "$LINK"
-			[[ "${2:-}" == "--quiet" ]] || echo "Offline test mode was still on (an interrupted run): the fixture link and its option are removed, and avatars and Fontshare are back as they were."
+			[[ "${2:-}" == "--quiet" ]] || echo "Offline test mode was still on (an interrupted run): the fixture link and its option are removed, avatars and Fontshare are back as they were, and the plugin information it answered locally is forgotten (WordPress fetches it again)."
 		fi
 		;;
 	*)

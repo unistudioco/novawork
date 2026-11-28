@@ -19,7 +19,10 @@ let title = '';
 test.describe.configure( { mode: 'serial' } );
 
 test.beforeAll( () => {
-	test.skip( ! existsSync( DRAFT ), 'The Arabic draft (build/i18n/novawork-ar.po) is not on this machine.' );
+	// A gate that skips isn't a gate: without the draft the run fails and says where it is.
+	if ( ! existsSync( DRAFT ) ) {
+		throw new Error( 'The Arabic draft is missing: copy ~/novawork-pro/docs/novawork-ar.po to build/i18n/novawork-ar.po.' );
+	}
 	lang( 'ar' );
 	// A task whose title is English, in the Arabic workspace (mixed text).
 	title = unique( 'English title, with commas.' );
@@ -56,6 +59,11 @@ test( 'the workspace is right to left in Arabic: direction, tabs, board, chat, i
 	const ind = await page.locator( '.nw-tabs:not(.nw-seg) .nw-ind' ).first().boundingBox();
 	expect( Math.abs( tab.x - ind.x ) ).toBeLessThan( 3 );
 	expect( Math.abs( tab.x + tab.width - ( ind.x + ind.width ) ) ).toBeLessThan( 3 );
+
+	// Dates and numbers in Latin digits, as WordPress's Arabic writes them.
+	expect( await page.evaluate( () => /[\u0660-\u0669]/.test( document.body.innerText ) ) ).toBe( false );
+	// One-line titles keep their own element and direction, so English ones are cut at their end.
+	expect( await page.locator( '.nw-row .nw-grow[dir="auto"]' ).evaluateAll( ( all ) => all.length > 0 && all.every( ( el ) => /[A-Za-z]/.test( el.textContent ) ? 'ltr' === getComputedStyle( el ).direction : true ) ) ).toBe( true );
 
 	// The English title keeps its own direction inside the Arabic page.
 	const card = page.locator( '.nw-t', { hasText: title } ).first();
@@ -103,6 +111,11 @@ test( 'the Roadmap runs right to left: today on the right, later dates to the le
 	const ticks = await page.locator( '.nw-mtick' ).evaluateAll( ( all ) => all.slice( 0, 3 ).map( ( t ) => t.getBoundingClientRect().x ) );
 	expect( ticks[ 1 ] ).toBeLessThan( ticks[ 0 ] );
 	await expect( line ).toBeInViewport();
+	// A project's goal (people write it) keeps its own direction.
+	const goals = page.locator( '.nw-proj p[dir="auto"]' );
+	if ( await goals.count() ) {
+		expect( await goals.first().evaluate( ( el ) => /^[A-Za-z]/.test( el.textContent.trim() ) ? getComputedStyle( el ).direction : 'ltr' ) ).toBe( 'ltr' );
+	}
 	await page.screenshot( { path: 'build/browser/rtl-roadmap-1366.png' } );
 	expect( errors ).toEqual( [] );
 	await ctx.close();

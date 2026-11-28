@@ -27,6 +27,28 @@ import {
 } from './model.js';
 
 /** Start of the current week, using the site's first day of the week. */
+/**
+ * "8h this week · Next: Title" on one line: the words stay whole and only the
+ * title is cut, at its own end, in its own direction (1.4.0: an English title
+ * in Arabic was cut at its start).
+ *
+ * @param {string}      week The week's time, as words.
+ * @param {Object|null} top  The next task.
+ * @return {string} HTML.
+ */
+function nextLine( week, top ) {
+	if ( ! top ) {
+		return `<span>${ esc( week ) }</span>`;
+	}
+	const [ before, after = '' ] = /* translators: %s: task title. */ __( 'Next: %s', 'novawork' ).split( '%s' );
+	return (
+		`<span class="nw-split"><span class="nw-keep">${ esc( week + ' · ' + before ) }</span>` +
+		`<span class="nw-cut" dir="auto">${ esc( top.title ) }</span>` +
+		( after ? `<span class="nw-keep">${ esc( after ) }</span>` : '' ) +
+		'</span>'
+	);
+}
+
 export function weekStart( at ) {
 	const first = Number( store().settings.weekStart ?? 1 );
 	const d = new Date( dayStart( at ) );
@@ -39,7 +61,7 @@ export function statusLine( uid ) {
 	const r = runOf( uid );
 	if ( r ) {
 		const t = task( r.taskId );
-		return since( r.start ) + ( t ? ` · <span class="nw-tname" title="${ esc( t.title ) }">${ esc( shortTitle( t.title ) ) }</span>` : '' );
+		return since( r.start ) + ( t ? ` · <span dir="auto" class="nw-tname" title="${ esc( t.title ) }">${ esc( shortTitle( t.title ) ) }</span>` : '' );
 	}
 	return esc( awayText( uid ) || ( status( uid ) === 'online' ? __( 'Online', 'novawork' ) : __( 'Away', 'novawork' ) ) );
 }
@@ -63,12 +85,10 @@ export function viewFocus() {
 	const week = tracked( me(), weekStart( now ) );
 
 	const card = r
-		? `<div class="nw-now-card nw-run"><div class="nw-txt2"><span>${ rt ? esc( rt.title ) : esc( __( 'Running', 'novawork' ) ) }</span><div class="nw-big" data-since="${ r.start }"></div><span>${ esc(
+		? `<div class="nw-now-card nw-run"><div class="nw-txt2"><span${ rt ? ' dir="auto"' : '' }>${ rt ? esc( rt.title ) : esc( __( 'Running', 'novawork' ) ) }</span><div class="nw-big" data-since="${ r.start }"></div><span>${ esc(
 			sprintf( /* translators: 1: time today, 2: time this week. */ __( '%1$s today · %2$s this week', 'novawork' ), dur( today ), dur( week ) )
 		) }</span></div><button class="nw-tbtn nw-run" type="button" data-act="track" data-id="${ r.taskId }" aria-label="${ esc( __( 'Pause tracking', 'novawork' ) ) }">${ icf( 'pause' ) }</button></div>`
-		: `<div class="nw-now-card"><div class="nw-txt2"><span>${ esc( __( 'Tracked today', 'novawork' ) ) }</span><div class="nw-big">${ esc( dur( today ) ) }</div><span>${ esc(
-			sprintf( /* translators: %s: time this week. */ __( '%s this week', 'novawork' ), dur( week ) ) + ( top ? ' · ' + sprintf( /* translators: %s: task title. */ __( 'Next: %s', 'novawork' ), top.title ) : '' )
-		) }</span></div>${
+		: `<div class="nw-now-card"><div class="nw-txt2"><span>${ esc( __( 'Tracked today', 'novawork' ) ) }</span><div class="nw-big">${ esc( dur( today ) ) }</div>${ nextLine( sprintf( /* translators: %s: time this week. */ __( '%s this week', 'novawork' ), dur( week ) ), top ) }</div>${
 			top ? `<button class="nw-tbtn" type="button" data-act="track" data-id="${ top.id }" aria-label="${ esc( sprintf( /* translators: %s: task title. */ __( 'Start tracking %s', 'novawork' ), top.title ) ) }">${ icf( 'play' ) }</button>` : ''
 		}</div>`;
 
@@ -107,7 +127,7 @@ export function viewFocus() {
 				.slice( 0, 6 )
 				.map(
 					( t ) =>
-						`<div class="nw-row" data-drag data-id="${ t.id }">${ prio( t.priority ) || '<span class="nw-st nw-s-next"></span>' }<span class="nw-grow" data-act="edit-task" data-id="${ t.id }">${ esc( t.title ) }</span>${ dueHTML(
+						`<div class="nw-row" data-drag data-id="${ t.id }">${ prio( t.priority ) || '<span class="nw-st nw-s-next"></span>' }<span class="nw-grow" dir="auto" data-act="edit-task" data-id="${ t.id }">${ esc( t.title ) }</span>${ dueHTML(
 							t.due,
 							t.status
 						) }<button class="nw-btn nw-sm nw-ghost" type="button" data-act="to-now" data-id="${ t.id }">${ esc( __( 'Start', 'novawork' ) ) }${ ic( 'arrow-right', 14 ) }</button></div>`
@@ -135,14 +155,14 @@ export function viewFocus() {
 			.join( '' ) }${ inviteRow( people().length ) }</div></section>` +
 		`<section class="nw-sec-due"><div class="nw-label">${ esc( __( 'Due in the next 3 weeks', 'novawork' ) ) }<span class="nw-n nw-tnum">${ soon.length }</span></div>` +
 		( soon.length
-			? `<div class="nw-list">${ soon.map( ( t ) => `<div class="nw-row">${ avatars( t ) }<span class="nw-grow" data-act="edit-task" data-id="${ t.id }">${ esc( t.title ) }</span>${ dueHTML( t.due, t.status ) }</div>` ).join( '' ) }</div>`
+			? `<div class="nw-list">${ soon.map( ( t ) => `<div class="nw-row">${ avatars( t ) }<span class="nw-grow" dir="auto" data-act="edit-task" data-id="${ t.id }">${ esc( t.title ) }</span>${ dueHTML( t.due, t.status ) }</div>` ).join( '' ) }</div>`
 			: `<div class="nw-empty">${ ic( 'calendar-blank' ) }${ esc( __( 'No deadlines in the next three weeks.', 'novawork' ) ) }</div>` ) +
 		'</section>' +
 		`<section class="nw-sec-wait"><div class="nw-label">${ esc( __( 'Waiting on a decision', 'novawork' ) ) }<span class="nw-n nw-tnum">${ openDec.length }</span></div>` +
 		( openDec.length
 			? `<div class="nw-list">${ openDec
 				.slice( 0, 4 )
-				.map( ( d ) => `<div class="nw-row">${ ic( 'scales', 17 ) }<span class="nw-grow" data-act="${ canDecide( d ) ? 'decide' : 'edit-decision' }" data-id="${ d.id }">${ esc( d.question ) }</span>${ dueHTML( d.decideBy, 'open' ) }</div>` )
+				.map( ( d ) => `<div class="nw-row">${ ic( 'scales', 17 ) }<span class="nw-grow" data-act="${ canDecide( d ) ? 'decide' : 'edit-decision' }" dir="auto" data-id="${ d.id }">${ esc( d.question ) }</span>${ dueHTML( d.decideBy, 'open' ) }</div>` )
 				.join( '' ) }</div>`
 			: `<div class="nw-empty">${ ic( 'scales' ) }${ esc( __( 'Nothing waiting on a decision.', 'novawork' ) ) }</div>` ) +
 		'</section>';

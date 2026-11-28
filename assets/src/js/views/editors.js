@@ -5,7 +5,7 @@
  */
 import { ic } from '../lib/icons.js';
 import { __ } from '../lib/i18n.js';
-import { esc, dur } from '../lib/format.js';
+import { esc, dur, intlLocale } from '../lib/format.js';
 import { serverNow } from '../store.js';
 import { post, patch, del } from '../lib/api.js';
 import { deleteWithUndo } from './undo.js';
@@ -44,13 +44,13 @@ export function msgHTML( m, q, opts ) {
 	const p = agent ? null : person( m.by );
 	const name = agent ? agent.name : p ? p.name : __( 'Someone', 'novawork' );
 	const d = new Date( m.at );
-	const when = iso( d ) === todayISO() ? d.toLocaleTimeString( S.locale || undefined, { hour: '2-digit', minute: '2-digit' } ) : fmt( iso( d ) );
+	const when = iso( d ) === todayISO() ? d.toLocaleTimeString( intlLocale( S.locale ), { hour: '2-digit', minute: '2-digit' } ) : fmt( iso( d ) );
 	const files = ( m.files || [] )
 		.map( ( f ) => {
 			const url = esc( f.url + ( f.url.includes( '?' ) ? '&' : '?' ) + '_wpnonce=' + encodeURIComponent( currentNonce() ) );
 			return /^image\//.test( f.type ) && /^image\/(jpeg|png|gif|webp)$/.test( f.type )
 				? `<a href="${ url }" target="_blank" rel="noopener"><img src="${ url }" alt="${ esc( f.name ) }"></a>`
-				: `<a class="nw-fchip" href="${ url }" download>${ ic( 'file' ) }<span class="nw-fn">${ esc( f.name ) }</span><small>${ esc( size( f.size ) ) }</small>${ ic( 'download-simple', 16 ) }</a>`;
+				: `<a class="nw-fchip" href="${ url }" download>${ ic( 'file' ) }<span dir="auto" class="nw-fn">${ esc( f.name ) }</span><small>${ esc( size( f.size ) ) }</small>${ ic( 'download-simple', 16 ) }</a>`;
 		} )
 		.join( '' );
 	const av = agent ? agentAvatar( m.agent ) : avatar( m.by );
@@ -149,20 +149,20 @@ function commentsFor( kind, id ) {
 export const projOpts = ( sel ) =>
 	`<option value="0" data-icon="folder-simple">${ esc( __( 'No project', 'novawork' ) ) }</option>` +
 	projects()
-		.map( ( p ) => `<option data-color="${ esc( p.color ) }" value="${ p.id }"${ p.id === Number( sel ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
+		.map( ( p ) => `<option dir="auto" data-color="${ esc( p.color ) }" value="${ p.id }"${ p.id === Number( sel ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
 		.join( '' );
 
 export const personOpts = ( sel, none ) =>
 	`<option data-person value="0">${ esc( none ) }</option>` +
 	people()
-		.map( ( p ) => `<option data-person value="${ p.id }"${ p.id === Number( sel ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
+		.map( ( p ) => `<option dir="auto" data-person value="${ p.id }"${ p.id === Number( sel ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
 		.join( '' );
 
 /** "Who decides": members, then the agents add-ons registered (1.3.0). */
 const deciderOpts = ( d ) =>
 	personOpts( d.ownerAgent ? -1 : d.ownerId, __( 'Anyone', 'novawork' ) ) +
 	store()
-		.agents.map( ( a ) => `<option data-agent="${ esc( a.key ) }" value="agent:${ esc( a.key ) }"${ a.key === d.ownerAgent ? ' selected' : '' }>${ esc( a.name ) }</option>` )
+		.agents.map( ( a ) => `<option dir="auto" data-agent="${ esc( a.key ) }" value="agent:${ esc( a.key ) }"${ a.key === d.ownerAgent ? ' selected' : '' }>${ esc( a.name ) }</option>` )
 		.join( '' );
 
 /** The "Who decides" value as the API takes it: a member's id or "agent:key". */
@@ -519,15 +519,15 @@ export function openSession( e, after ) {
 	const taskOpts = Object.values( S.tasks )
 		.slice()
 		.sort( ( a, b ) => a.title.localeCompare( b.title ) )
-		.map( ( t ) => `<option value="${ t.id }"${ t.id === s.taskId ? ' selected' : '' }>${ esc( t.title ) }</option>` )
+		.map( ( t ) => `<option dir="auto" value="${ t.id }"${ t.id === s.taskId ? ' selected' : '' }>${ esc( t.title ) }</option>` )
 		.join( '' );
 	const who = person( s.by );
 	openDialog(
 		e ? __( 'Edit session', 'novawork' ) : __( 'Add time', 'novawork' ),
 		( e
-			? `<div class="nw-field"><span class="nw-flabel">${ L( __( 'Tracked by', 'novawork' ) ) }</span><div class="nw-sess-who">${ avatar( s.by ) }<span>${ esc( who ? who.name : '' ) }</span></div></div>`
+			? `<div class="nw-field"><span class="nw-flabel">${ L( __( 'Tracked by', 'novawork' ) ) }</span><div class="nw-sess-who">${ avatar( s.by ) }<span dir="auto">${ esc( who ? who.name : '' ) }</span></div></div>`
 			: `<div class="nw-field"><label for="nw-s-by">${ L( __( 'Tracked by', 'novawork' ) ) }</label><select id="nw-s-by" data-nw-sel data-block="1" name="by">${ people()
-				.map( ( p ) => `<option data-person value="${ p.id }"${ p.id === s.by ? ' selected' : '' }>${ esc( p.name ) }</option>` )
+				.map( ( p ) => `<option dir="auto" data-person value="${ p.id }"${ p.id === s.by ? ' selected' : '' }>${ esc( p.name ) }</option>` )
 				.join( '' ) }</select></div>` ) +
 			`<div class="nw-field"><label for="nw-s-task">${ L( __( 'Task', 'novawork' ) ) }</label><select id="nw-s-task" data-nw-sel data-block="1" name="taskId">${
 				s.taskId && ! S.tasks[ s.taskId ] ? `<option value="${ s.taskId }" selected>${ L( __( 'Deleted task', 'novawork' ) ) }</option>` : ''

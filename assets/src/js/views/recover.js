@@ -14,7 +14,7 @@
  * asking (views/actions.js flushQueuedStop).
  */
 import { __, sprintf } from '../lib/i18n.js';
-import { esc, dur } from '../lib/format.js';
+import { esc, dur, intlLocale } from '../lib/format.js';
 import { post } from '../lib/api.js';
 import { toast } from '../lib/ui.js';
 import { safeEffect } from '../lib/effect.js';
@@ -65,7 +65,7 @@ function ask( p, key ) {
 	const now = new Date();
 	const t = task( p.taskId );
 	const sameDay = iso( end ) === iso( now );
-	const at = end.toLocaleTimeString( S.locale || undefined, { hour: '2-digit', minute: '2-digit' } ) + ( sameDay ? '' : ', ' + end.toLocaleDateString( S.locale || undefined, { weekday: 'short', day: 'numeric', month: 'short' } ) );
+	const at = end.toLocaleTimeString( intlLocale( S.locale ), { hour: '2-digit', minute: '2-digit' } ) + ( sameDay ? '' : ', ' + end.toLocaleDateString( intlLocale( S.locale ), { weekday: 'short', day: 'numeric', month: 'short' } ) );
 	const other = myRun();
 	const lead = t
 		? sprintf( /* translators: 1: task, 2: time it stopped, 3: why, 4: how long ago. */ __( 'Your timer on %1$s stopped at %2$s, when %3$s. That was %4$s ago.', 'novawork' ), t.title, at, why( p, end.getTime() ), dur( now - end ) )

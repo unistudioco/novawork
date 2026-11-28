@@ -8,7 +8,7 @@
 import { safeEffect } from '../lib/effect.js';
 import { ic } from '../lib/icons.js';
 import { __, _n, sprintf } from '../lib/i18n.js';
-import { esc, DAY } from '../lib/format.js';
+import { esc, DAY, intlLocale } from '../lib/format.js';
 import { get, post, del } from '../lib/api.js';
 import { isPhone, isRtl, lockBgScroll, unlockBgScroll, sheetOut, placeInd, toast } from '../lib/ui.js';
 import { store, iso, todayISO, parse, size } from './model.js';
@@ -138,7 +138,7 @@ function dayLabel( at ) {
 	if ( k === iso( y ) ) {
 		return __( 'Yesterday', 'novawork' );
 	}
-	return new Date( at ).toLocaleDateString( S.locale || undefined, { weekday: 'short', day: 'numeric', month: 'short' } );
+	return new Date( at ).toLocaleDateString( intlLocale( S.locale ), { weekday: 'short', day: 'numeric', month: 'short' } );
 }
 
 function list() {
@@ -286,7 +286,7 @@ function paintPending() {
 	$( 'nw-pending' ).innerHTML = pending
 		.map(
 			( f, i ) =>
-				`<span class="nw-fchip${ f.status === 'up' ? ' nw-uploading' : '' }">${ ic( /^image\//.test( f.type ) ? 'image' : 'file' ) }<span class="nw-fn">${ esc( f.name ) }</span><small>${ esc(
+				`<span class="nw-fchip${ f.status === 'up' ? ' nw-uploading' : '' }">${ ic( /^image\//.test( f.type ) ? 'image' : 'file' ) }<span dir="auto" class="nw-fn">${ esc( f.name ) }</span><small>${ esc(
 					f.status === 'up' ? __( 'Uploading…', 'novawork' ) : size( f.size )
 				) }</small><button type="button" data-rm="${ i }" aria-label="${ esc( sprintf( /* translators: %s: file name. */ __( 'Remove %s', 'novawork' ), f.name ) ) }">${ ic( 'x' ) }</button></span>`
 		)

@@ -580,3 +580,11 @@ body.nw-docked-right .nw-launchers, body.nw-xdocked-right .nw-launchers { right:
 .nw-away-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .nw-crew-list .nw-off-btn { flex: none; color: var(--nw-faint); }
 .nw-crew-list .nw-off-btn:hover { color: var(--nw-fg); }
+
+/* A line of words with a title in it (1.4.0): the words keep their spaces and
+   never shrink; the title shrinks and is cut at its own end, in its own
+   direction, so an English title in Arabic (or the other way round) still
+   shows its first words. */
+.nw-split { display: flex; min-width: 0; }
+.nw-split > .nw-keep { flex: none; white-space: pre; }
+.nw-split > .nw-cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

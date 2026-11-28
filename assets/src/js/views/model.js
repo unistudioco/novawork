@@ -7,7 +7,7 @@
  */
 import { ic, icf } from '../lib/icons.js';
 import { __, _n, sprintf } from '../lib/i18n.js';
-import { esc, initials, DAY } from '../lib/format.js';
+import { esc, initials, DAY, intlLocale } from '../lib/format.js';
 import { serverNow } from '../store.js';
 
 let S = null;
@@ -65,7 +65,7 @@ export function awayLabel( a, withNote = true, locale = '' ) {
 		return '';
 	}
 	const [ y, m, d ] = String( a.until ).split( '-' ).map( Number );
-	const day = new Date( y, m - 1, d ).toLocaleDateString( locale || undefined, { weekday: 'short', day: 'numeric', month: 'short' } );
+	const day = new Date( y, m - 1, d ).toLocaleDateString( intlLocale( locale ), { weekday: 'short', day: 'numeric', month: 'short' } );
 	/* translators: %s: a day, like "Fri 5 Dec". */
 	const text = sprintf( __( 'Away until %s', 'novawork' ), day );
 	return withNote && a.note ? text + ' · ' + a.note : text;
@@ -131,7 +131,7 @@ export function fmt( s, year ) {
 	if ( year || d.getFullYear() !== new Date().getFullYear() ) {
 		o.year = 'numeric';
 	}
-	return d.toLocaleDateString( S.locale || undefined, o );
+	return d.toLocaleDateString( intlLocale( S.locale ), o );
 }
 
 /* ---------- fragments ---------- */
@@ -304,7 +304,7 @@ export function votesHTML( d, act, live ) {
 			const pct = total ? Math.round( ( n / total ) * 100 ) : 0;
 			const who = Object.keys( votes ).filter( ( uid ) => votes[ uid ] === o.key );
 			const label = esc( sprintf( /* translators: 1: option, 2: number of votes. */ _n( '%1$s, %2$d vote', '%1$s, %2$d votes', n, 'novawork' ), o.label, n ) );
-			return `<button class="nw-vote${ mine === o.key ? ' nw-on' : '' }" type="button" data-flip="vote-${ d.id }-${ esc( o.key ) }" data-act="${ act }" data-id="${ d.id }" data-opt="${ esc( o.key ) }" aria-pressed="${ mine === o.key }" aria-label="${ label }"${ live ? '' : ' disabled' }><span class="nw-vote-fill" style="width:${ pct }%"></span><span class="nw-vote-lbl">${ esc( o.label ) }</span>${
+			return `<button class="nw-vote${ mine === o.key ? ' nw-on' : '' }" type="button" data-flip="vote-${ d.id }-${ esc( o.key ) }" data-act="${ act }" data-id="${ d.id }" data-opt="${ esc( o.key ) }" aria-pressed="${ mine === o.key }" aria-label="${ label }"${ live ? '' : ' disabled' }><span class="nw-vote-fill" style="width:${ pct }%"></span><span dir="auto" class="nw-vote-lbl">${ esc( o.label ) }</span>${
 				who.length ? `<span class="nw-avs">${ who.map( ( uid ) => avatar( uid ) ).join( '' ) }</span>` : ''
 			}<span class="nw-vote-n">${ n }</span></button>`;
 		} )

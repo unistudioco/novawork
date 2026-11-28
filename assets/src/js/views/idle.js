@@ -33,7 +33,7 @@
  */
 import { __, sprintf } from '../lib/i18n.js';
 import { icf } from '../lib/icons.js';
-import { dur, MIN } from '../lib/format.js';
+import { dur, MIN, intlLocale } from '../lib/format.js';
 import { toast } from '../lib/ui.js';
 import { safeEffect } from '../lib/effect.js';
 import { serverNow } from '../store.js';
@@ -73,7 +73,7 @@ function tellAway( endedAtServer, awayMs, taskId ) {
 	}
 	toldAway = Date.now();
 	const t = task( taskId );
-	const at = new Date( endedAtServer - ( serverNow() - Date.now() ) ).toLocaleTimeString( store().locale || undefined, { hour: '2-digit', minute: '2-digit' } );
+	const at = new Date( endedAtServer - ( serverNow() - Date.now() ) ).toLocaleTimeString( intlLocale( store().locale ), { hour: '2-digit', minute: '2-digit' } );
 	const msg = t
 		? sprintf( /* translators: 1: task, 2: clock time, 3: time away, e.g. "2h 10m". */ __( 'Your timer on %1$s stopped at %2$s, when this device went quiet. The %3$s after that weren’t counted.', 'novawork' ), t.title, at, dur( awayMs ) )
 		: sprintf( /* translators: 1: clock time, 2: time away, e.g. "2h 10m". */ __( 'Your timer stopped at %1$s, when this device went quiet. The %2$s after that weren’t counted.', 'novawork' ), at, dur( awayMs ) );

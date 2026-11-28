@@ -9,3 +9,18 @@
    right; icons.js marks them, and this turns them around. rtlcss can't tell
    an arrow from a bell. */
 .nw-ic-dir { transform: scaleX(-1); }
+
+/* Text people write keeps its own direction (dir="auto"), but in a
+   right-to-left workspace it lines up on the right like everything around
+   it (owner, 28 Nov: English titles in Arabic cards). rtlcss can't know
+   which elements hold people's text. */
+[dir="auto"] { text-align: right; }
+
+/* Focus cards (owner, 28 Nov): the priority sits beside the checkbox, before
+   the title, instead of by the play button. The card's grid and its children
+   come from app.css; only their order changes here. */
+.nw-slot:not(.nw-empty) { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+.nw-slot:not(.nw-empty) > :nth-child(3) { order: 1; }
+.nw-slot:not(.nw-empty) > .nw-t { order: 2; }
+.nw-slot:not(.nw-empty) > :nth-child(4) { order: 3; }
+.nw-slot:not(.nw-empty) > .nw-meta { order: 4; grid-column: 3 / -1; }

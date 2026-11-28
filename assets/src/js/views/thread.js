@@ -136,8 +136,8 @@ export function wireThread( o ) {
 			? `${ ic( 'arrow-bend-up-left', 14 ) }<span class="nw-rp-txt">${ sprintf(
 				/* translators: %s: a person's name. */
 				esc( __( 'Replying to %s', 'novawork' ) ),
-				`<b>${ esc( reply.name ) }</b>`
-			) }<span>${ esc( reply.text ) }</span></span><button type="button" class="nw-iconbtn" data-tact="unreply" aria-label="${ esc( __( 'Cancel reply', 'novawork' ) ) }">${ ic( 'x', 14 ) }</button>`
+				`<b dir="auto">${ esc( reply.name ) }</b>`
+			) }<span dir="auto">${ esc( reply.text ) }</span></span><button type="button" class="nw-iconbtn" data-tact="unreply" aria-label="${ esc( __( 'Cancel reply', 'novawork' ) ) }">${ ic( 'x', 14 ) }</button>`
 			: '';
 	}
 

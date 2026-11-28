@@ -1526,6 +1526,28 @@ try {
 		$parts   = array_map( 'trim', explode( ',', $restate ) );
 		$t->ok( '' !== $token && '"' . $arabic . '"' === ( $parts[1] ?? '' ) && $token === implode( ', ', array_merge( array( $parts[0] ), array_slice( $parts, 2 ) ) ), $var . ' is tokens.css’s stack with “' . $arabic . '” second', array( $token, $restate ) );
 	}
+	// Strings ready for Arabic (six plural forms; translators reorder): no count
+	// word without a plural, no two placeholders without numbers.
+	$pot_text     = (string) file_get_contents( NOVAWORK_PATH . 'languages/novawork.pot' );
+	$pot_entries = preg_split( '/\n\n/', $pot_text );
+	$pot_singles = array();
+	$pot_unnum   = array();
+	foreach ( $pot_entries as $pot_entry ) {
+		if ( ! preg_match( '/^msgid "(.*)"$/m', $pot_entry, $pot_id ) || '' === $pot_id[1] ) {
+			continue;
+		}
+		$pot_plural = (bool) preg_match( '/^msgid_plural /m', $pot_entry );
+		if ( ! $pot_plural && preg_match( '/%(?:\d+\$)?d [a-z]+s\b/', $pot_id[1], $pot_word ) && ! preg_match( '/%(?:\d+\$)?d (?:is|was|has|this)\b/', $pot_word[0] ) ) {
+			$pot_singles[] = $pot_id[1];
+		}
+		preg_match_all( '/%(\d+\$)?[sd]/', $pot_id[1], $pot_ph );
+		if ( count( $pot_ph[0] ) > 1 && in_array( '', $pot_ph[1], true ) ) {
+			$pot_unnum[] = $pot_id[1];
+		}
+	}
+	$t->ok( array() === $pot_singles, 'every count with a word ("%d tasks") uses _n(), so Arabic can use its six plural forms', $pot_singles );
+	$t->ok( array() === $pot_unnum, 'every string with two or more placeholders numbers them (%1$s, %2$s)', $pot_unnum );
+
 	// Each built stylesheet with a right-to-left copy gets it on a right-to-left site; the Arabic fonts are local.
 	NovaWork\App\Assets::register();
 	$app_css = wp_styles()->registered[ NovaWork\App\Assets::STYLE ] ?? null;

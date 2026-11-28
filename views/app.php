@@ -51,7 +51,7 @@ defined( 'ABSPATH' ) || exit;
 					<div class="nw-me-row">
 						<span class="nw-pres" :class="'nw-is-' + status($store.nw.me)"><span class="nw-avatar nw-lg" :title="meMember().name" :style="cpair(meMember().color)" x-html="avatarInner(meMember())"></span><i class="nw-st-dot"></i></span>
 						<div class="nw-me-txt"><span x-text="meMember().name"></span><span class="nw-you"><?php echo esc_html_x( 'You', 'badge next to your own name', 'novawork' ); ?></span>
-							<small><template x-if="myRun()"><span><span data-since x-text="clock($store.nw.now - myRun().start)"></span><template x-if="taskOf(myRun())"><span> · <span class="nw-tname" :title="taskOf(myRun()).title" x-text="shortTitle(taskOf(myRun()).title)"></span></span></template></span></template><template x-if="!myRun()"><span x-text="onlineToday()"></span></template></small>
+							<small><template x-if="myRun()"><span><span data-since x-text="clock($store.nw.now - myRun().start)"></span><template x-if="taskOf(myRun())"><span> · <span class="nw-tname" dir="auto" :title="taskOf(myRun()).title" x-text="shortTitle(taskOf(myRun()).title)"></span></span></template></span></template><template x-if="!myRun()"><span x-text="onlineToday()"></span></template></small>
 						</div>
 						<a class="nw-signout" :href="logoutUrl"><?php esc_html_e( 'Sign out', 'novawork' ); ?></a>
 					</div>
@@ -64,7 +64,7 @@ defined( 'ABSPATH' ) || exit;
 						<template x-for="m in others()" :key="m.id">
 							<div class="nw-row">
 								<span class="nw-pres" :class="'nw-is-' + status(m.id)"><span class="nw-avatar nw-lg" :title="m.name" :style="cpair(m.color)" x-html="avatarInner(m)"></span><i class="nw-st-dot"></i></span>
-								<div class="nw-tm"><b x-text="m.name"></b><span><template x-if="runOf(m.id)"><span><span data-since x-text="clock($store.nw.now - runOf(m.id).start)"></span><template x-if="taskOf(runOf(m.id))"><span> · <span class="nw-tname" :title="taskOf(runOf(m.id)).title" x-text="shortTitle(taskOf(runOf(m.id)).title)"></span></span></template></span></template><template x-if="!runOf(m.id)"><span x-text="presence(m)"></span></template></span></div>
+								<div class="nw-tm"><b x-text="m.name"></b><span><template x-if="runOf(m.id)"><span><span data-since x-text="clock($store.nw.now - runOf(m.id).start)"></span><template x-if="taskOf(runOf(m.id))"><span> · <span class="nw-tname" dir="auto" :title="taskOf(runOf(m.id)).title" x-text="shortTitle(taskOf(runOf(m.id)).title)"></span></span></template></span></template><template x-if="!runOf(m.id)"><span x-text="presence(m)"></span></template></span></div>
 								<template x-if="$store.nw.canManage"><button class="nw-iconbtn nw-sm nw-off-btn" type="button" :aria-label="awayFor(m)" x-html="ic('moon', 15)" @click="setAway(m.id)"></button></template>
 								<span class="nw-tstat" x-text="dur(tracked(m.id, dayStart()))"></span>
 							</div>

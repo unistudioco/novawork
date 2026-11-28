@@ -34,12 +34,12 @@ export function viewBoard() {
 	const pOpts =
 		`<option value="all" data-icon="folder-simple">${ esc( __( 'All projects', 'novawork' ) ) }</option>` +
 		projects()
-			.map( ( p ) => `<option data-color="${ esc( p.color ) }" value="${ p.id }"${ fProject === String( p.id ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
+			.map( ( p ) => `<option dir="auto" data-color="${ esc( p.color ) }" value="${ p.id }"${ fProject === String( p.id ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
 			.join( '' );
 	const uOpts =
 		`<option value="all" data-everyone>${ esc( __( 'Everyone', 'novawork' ) ) }</option>` +
 		people()
-			.map( ( p ) => `<option data-person value="${ p.id }"${ fPerson === String( p.id ) ? ' selected' : '' }${ p.id === store().me ? ' data-you' : '' }>${ esc( p.name ) }</option>` )
+			.map( ( p ) => `<option dir="auto" data-person value="${ p.id }"${ fPerson === String( p.id ) ? ' selected' : '' }${ p.id === store().me ? ' data-you' : '' }>${ esc( p.name ) }</option>` )
 			.join( '' ) +
 		`<option data-person data-pid="0" value="none"${ fPerson === 'none' ? ' selected' : '' }>${ esc( __( 'Unassigned', 'novawork' ) ) }</option>`;
 	const run = myRun();

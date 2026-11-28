@@ -9,7 +9,7 @@
 import Alpine from 'alpinejs';
 import { ic } from '../lib/icons.js';
 import { __, _n, sprintf } from '../lib/i18n.js';
-import { esc, dur, dayStart, MIN, HOUR, DAY } from '../lib/format.js';
+import { esc, dur, dayStart, MIN, HOUR, DAY, intlLocale } from '../lib/format.js';
 import { get } from '../lib/api.js';
 import { placeInd } from '../lib/ui.js';
 import { serverNow } from '../store.js';
@@ -100,10 +100,10 @@ export function viewTime() {
 	const tWho = pref( 'nw.tWho' ) || 'me';
 	const mePerson = person( me() );
 	const who =
-		`<option value="all" data-everyone>${ esc( __( 'Everyone', 'novawork' ) ) }</option><option value="me" data-person data-you data-pid="${ me() }"${ tWho === 'me' ? ' selected' : '' }>${ esc( mePerson ? mePerson.name : __( 'You', 'novawork' ) ) }</option>` +
+		`<option value="all" data-everyone>${ esc( __( 'Everyone', 'novawork' ) ) }</option><option dir="auto" value="me" data-person data-you data-pid="${ me() }"${ tWho === 'me' ? ' selected' : '' }>${ esc( mePerson ? mePerson.name : __( 'You', 'novawork' ) ) }</option>` +
 		people()
 			.filter( ( p ) => p.id !== me() )
-			.map( ( p ) => `<option data-person value="${ p.id }"${ tWho === String( p.id ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
+			.map( ( p ) => `<option dir="auto" data-person value="${ p.id }"${ tWho === String( p.id ) ? ' selected' : '' }>${ esc( p.name ) }</option>` )
 			.join( '' );
 	const whoHtml = who.replace( '<option value="all" data-everyone>', `<option value="all" data-everyone${ tWho === 'all' ? ' selected' : '' }>` );
 
@@ -126,7 +126,7 @@ function body( S, range, tWho ) {
 		.filter( ( e ) => ( ! uid || e.by === uid ) && e.end > from )
 		.map( ( e ) => Object.assign( e, { s: Math.max( e.start, from ), ms: Math.min( e.end, now ) - Math.max( e.start, from ) } ) );
 	const total = es.reduce( ( a, e ) => a + e.ms, 0 );
-	const L = S.locale || undefined;
+	const L = intlLocale( S.locale );
 
 	// Buckets.
 	const buckets = [];

@@ -9,7 +9,7 @@
  */
 import { ic } from '../lib/icons.js';
 import { __, sprintf } from '../lib/i18n.js';
-import { esc, dur } from '../lib/format.js';
+import { esc, dur, intlLocale } from '../lib/format.js';
 import { isRtl, placeInd } from '../lib/ui.js';
 import { serverNow } from '../store.js';
 import { store, projects, tasks, byOrder, parse, iso, todayISO, fmt, col, cpair, avatars } from './model.js';
@@ -39,7 +39,7 @@ function projectTime( pid, ts ) {
 }
 
 export function viewRoadmap() {
-	const L = store().locale || undefined;
+	const L = intlLocale( store().locale );
 	const ps = projects();
 	const dated = ps.filter( ( p ) => parse( p.start ) || parse( p.target ) );
 	let html = `<div class="nw-view-head"><div><h1>${ esc( __( 'Roadmap', 'novawork' ) ) }</h1><p>${ esc(
@@ -134,7 +134,7 @@ export function viewRoadmap() {
 						`<article class="nw-proj" data-proj="${ Number( p.id ) }" tabindex="-1" style="--nw-c:${ col( p.color ) }"><header><span class="nw-dot"></span><h3 dir="auto">${ esc( p.name ) }</h3><button class="nw-iconbtn nw-sqbtn" type="button" data-act="edit-project" data-id="${ p.id }" aria-label="${ esc(
 							sprintf( /* translators: %s: project name. */ __( 'Edit %s', 'novawork' ), p.name )
 						) }">${ ic( 'pencil-simple', 15 ) }</button></header>` +
-						( p.goal ? `<p>${ esc( p.goal ) }</p>` : '' ) +
+						( p.goal ? `<p dir="auto">${ esc( p.goal ) }</p>` : '' ) +
 						`<div class="nw-pbar"><i style="width:${ prog }%"></i></div>` +
 						`<div class="nw-stats"><span class="nw-badge nw-${ esc( status ) }">${ esc( STATUS()[ status ] || status ) }</span><span>${ sprintf(
 							/* translators: 1: tasks done, 2: all tasks. */ esc( __( '%1$s of %2$s done', 'novawork' ) ),
@@ -144,7 +144,7 @@ export function viewRoadmap() {
 							p.target ? `<span>${ esc( sprintf( /* translators: %s: date. */ __( 'Target %s', 'novawork' ), fmt( p.target, true ) ) ) }</span>` : ''
 						}${ p.deadline ? `<span class="nw-dl">${ ic( 'flag-banner' ) }${ esc( sprintf( /* translators: %s: date. */ __( 'Deadline %s', 'novawork' ), fmt( p.deadline, true ) ) ) }</span>` : '' }</div>` +
 						( nextUp
-							? `<div class="nw-next-up">${ avatars( nextUp ) }<span>${ esc( __( 'Next up', 'novawork' ) ) }</span><b data-act="edit-task" data-id="${ nextUp.id }">${ esc( nextUp.title ) }</b></div>`
+							? `<div class="nw-next-up">${ avatars( nextUp ) }<span>${ esc( __( 'Next up', 'novawork' ) ) }</span><b dir="auto" data-act="edit-task" data-id="${ nextUp.id }">${ esc( nextUp.title ) }</b></div>`
 							: `<div class="nw-next-up"><span>${ esc( __( 'No open tasks.', 'novawork' ) ) }</span><button class="nw-btn nw-sm nw-ghost" type="button" data-act="new-task" data-status="next" data-project="${ p.id }">${ ic( 'plus', 14 ) }${ esc(
 								__( 'Add one', 'novawork' )
 							) }</button></div>` ) +
