@@ -26,7 +26,6 @@ import {
 	projChip, dueHTML, prio, avatars, presAvatar, tbtn, checkBtn, since, subChip,
 } from './model.js';
 
-/** Start of the current week, using the site's first day of the week. */
 /**
  * "8h this week · Next: Title" on one line: the words stay whole and only the
  * title is cut, at its own end, in its own direction (1.4.0: an English title
@@ -49,6 +48,7 @@ function nextLine( week, top ) {
 	);
 }
 
+/** Start of the current week, using the site's first day of the week. */
 export function weekStart( at ) {
 	const first = Number( store().settings.weekStart ?? 1 );
 	const d = new Date( dayStart( at ) );

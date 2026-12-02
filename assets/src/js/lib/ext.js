@@ -14,7 +14,7 @@
  */
 import { safeEffect } from './effect.js';
 import { ic, icf } from './icons.js';
-import { esc } from './format.js';
+import { esc, intlLocale } from './format.js';
 import { __, sprintf } from './i18n.js';
 import { get, post, patch, del, currentNonce } from './api.js';
 import { toast } from './ui.js';
@@ -291,6 +291,8 @@ export function announceReady( store, poller ) {
 		addLauncher,
 		addShortcut,
 		renderText,
+		// 1.4.0: the locale for Intl and toLocale*() (Latin digits for Arabic, as WordPress writes them).
+		intlLocale,
 		// 1.4.0: fetch what changed now, not at the next poll (after an
 		// add-on wrote through the API, so its new items are in the store).
 		sync: () => ( poller ? poller.fresh() : Promise.resolve() ),

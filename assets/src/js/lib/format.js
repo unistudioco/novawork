@@ -46,7 +46,6 @@ export function dayStart( at ) {
 	return d.getTime();
 }
 
-/** "Saturday 21 November" in the site's language. */
 /**
  * The locale for Intl and toLocale*() (1.4.0): Arabic writes Latin digits
  * (0–9), as WordPress's own Arabic does, so a date in the app reads the same as
@@ -62,6 +61,7 @@ export function intlLocale( locale ) {
 	return /^ar(-|$)/i.test( locale ) && ! /-u-/.test( locale ) ? locale + '-u-nu-latn' : locale;
 }
 
+/** "Saturday 21 November" in the site's language. */
 export function longDate( at, locale ) {
 	return new Date( at ).toLocaleDateString( intlLocale( locale ), { weekday: 'long', day: 'numeric', month: 'long' } );
 }

@@ -1,7 +1,7 @@
 === NovaWork ===
 Contributors: unistudio
 Donate link: https://ko-fi.com/unistudioco
-Tags: project management, kanban, time tracking, team chat, roadmap
+Tags: project management, kanban, time tracking, team collaboration, productivity
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
@@ -9,15 +9,21 @@ Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A calm team workspace inside WordPress: projects, a board, a roadmap, decisions, time tracking and team chat.
+Project management, a kanban board and time tracking inside WordPress: a calm workspace for team collaboration and productivity.
 
 == Description ==
 
-NovaWork is a calm, focused workspace for a team of 2 to 10 people, running on a WordPress site you already own. Projects, a board, a roadmap, decisions, a focus timer, team chat and notifications, in one quiet app with no subscription and no seat prices.
+NovaWork brings project management, a kanban board and time tracking into the WordPress site you already own. It is made for teams of 2 to 10 people who want one calm place to plan, decide and get work done.
+
+* **No seat prices, no subscription.** Add the whole team at no cost per person. Every feature in NovaWork is free.
+* **Your data stays on your site.** Tasks, decisions, chat, files and tracked time are stored in your own WordPress database and uploads folder, not on someone else's servers. The only outside requests are two optional ones, listed under External services.
+* **Members never need wp-admin.** The team works at the workspace's own address, with its own sign-in page. Only administrators use NovaWork's settings.
+
+If your small team pays per seat for a project tool it only half uses, NovaWork is a quieter alternative: projects, a board, a roadmap, decisions, a focus timer, team chat and notifications, in one app.
 
 It is not another everything-tool. Few buttons, no setup project, nothing to configure before the team can start: open the workspace, add a task, press play.
 
-= Your day: Focus =
+= Focus Mode & Time Tracking =
 
 * **Your three.** Each person keeps a short list in Now (three by default). Everything else waits in Next or Later.
 * **One timer, one click.** Press play on a task and the time is tracked on the server, so a reload or a second device never loses or double-counts it.
@@ -25,7 +31,7 @@ It is not another everything-tool. Few buttons, no setup project, nothing to con
 * **Team today** shows who is here, what they are working on and how long they tracked today.
 * **Due soon and waiting on a decision**, on one page.
 
-= Work: Board, Projects and Roadmap =
+= Kanban Board, Projects & Roadmap =
 
 * A board with **Now, Next, Later and Done**. Drag to reorder or move between columns.
 * **Subtasks** as a checklist inside a task: tick, rename, give a step to a teammate and drag to reorder. Cards show progress such as 2/5.
@@ -33,13 +39,13 @@ It is not another everything-tool. Few buttons, no setup project, nothing to con
 * **Projects** with a goal, a colour, start and target dates and a hard deadline.
 * A **roadmap** by months or quarters, with today always one click away.
 
-= Decide: Decisions and votes =
+= Team Decisions & Voting =
 
 * Write down the questions that block work, with context and a date to decide by.
 * **One person decides; votes advise.** Ask the team to vote on up to 8 options, then the person named records the decision. The options with the most votes rise to the top (or keep the order you wrote them in).
 * Every decision keeps its answer, who decided and when.
 
-= Talk: Chat, comments and notifications =
+= Team Chat, Comments & Notifications =
 
 * **Team chat** that docks to either side, floats anywhere or opens as a sheet on phones. Shift+Enter starts a new line.
 * **@mentions** and **/links** to tasks, decisions and projects, in chat and in comments. Reply, edit and delete, with Undo.
@@ -48,7 +54,7 @@ It is not another everything-tool. Few buttons, no setup project, nothing to con
 * **Desktop alerts** while the workspace is open in a background tab, turned on per device from the bell.
 * **Quick search** across tasks, projects, decisions and the whole chat history.
 
-= Made for your site =
+= Self-Hosted & Made for Your Site =
 
 * **Its own address** (yoursite.com/novawork/ by default, or the home page of a site or subdomain), its own sign-in page and no theme styles leaking in.
 * **Your name, icon, logo and accent colour.** Light and dark mode follow the device.
@@ -59,11 +65,11 @@ It is not another everything-tool. Few buttons, no setup project, nothing to con
 * **A welcome tour** shows each new member around the first time, and anyone can take it again from their menu. Administrators reach the settings from the same menu.
 * **Translation ready**, in the member's own language.
 
-= What it is not =
+= What It Is Not =
 
-NovaWork is deliberately small. There are no Gantt charts, custom fields, automation builders or client portals, and there won't be. If you need those, a large SaaS tool is the better fit. If your team wants a quiet place to agree on what matters and do it, NovaWork is for you.
+NovaWork is deliberately small, and that is what keeps it calm for a team of 2 to 10. It has no Gantt charts, custom fields, automation builders or client portals, and won't add them. If your work depends on those, a larger project tool will serve you better. If your team wants a quiet place to agree on what matters and get it done, you're in the right place.
 
-= Source code =
+= Source Code =
 
 NovaWork's JavaScript and CSS are built with Vite. The unminified source ships in the plugin (assets/src, with package.json and vite.config.js), and the full development repository is public: https://github.com/unistudioco/novawork
 

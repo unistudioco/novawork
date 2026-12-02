@@ -63,7 +63,7 @@ test( 'an add-on adds a header button, a team menu row and data on boot and sync
 	await page.goto( APP + '#focus' );
 	await page.waitForFunction( () => !! window.nwTestAddon );
 	const seen = await page.evaluate( () => window.nwTestAddon );
-	expect( seen.keys ).toEqual( [ '__', 'addHeaderButton', 'addLauncher', 'addMenuItem', 'addMessageAction', 'addNoteKind', 'addPanel', 'addShortcut', 'api', 'closePanel', 'esc', 'ic', 'icf', 'isPanelOpen', 'openPanel', 'renderText', 'setThreadStatus', 'sprintf', 'store', 'sync', 'toast' ] );
+	expect( seen.keys ).toEqual( [ '__', 'addHeaderButton', 'addLauncher', 'addMenuItem', 'addMessageAction', 'addNoteKind', 'addPanel', 'addShortcut', 'api', 'closePanel', 'esc', 'ic', 'icf', 'intlLocale', 'isPanelOpen', 'openPanel', 'renderText', 'setThreadStatus', 'sprintf', 'store', 'sync', 'toast' ] );
 	expect( seen.same ).toBe( true );
 	expect( seen.boot.hello ).toBe( 'boot' );
 
@@ -202,7 +202,7 @@ test( 'an add-on page under the NovaWork menu gets the settings look and the pag
 	const page = await ctx.newPage();
 	await page.goto( base + '/wp-admin/admin.php?page=novawork-test-addon' );
 	await page.waitForFunction( () => !! window.nwTestAddonPage );
-	expect( await page.evaluate( () => window.nwTestAddonPage ) ).toEqual( { keys: [ 'Alpine', 'enhance', 'ic', 'icf', 'toast' ], same: true } );
+	expect( await page.evaluate( () => window.nwTestAddonPage ) ).toEqual( { keys: [ 'Alpine', 'enhance', 'ic', 'icf', 'intlLocale', 'toast' ], same: true } );
 	// The settings screen's look: body class, card, NovaWork's icons.
 	await expect( page.locator( 'body' ) ).toHaveClass( /nw-admin-screen/ );
 	await expect( page.locator( '#nw-test-page .nw-scard h3 svg.nw-ic' ) ).toHaveCount( 1 );

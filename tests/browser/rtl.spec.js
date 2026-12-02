@@ -21,7 +21,7 @@ test.describe.configure( { mode: 'serial' } );
 test.beforeAll( () => {
 	// A gate that skips isn't a gate: without the draft the run fails and says where it is.
 	if ( ! existsSync( DRAFT ) ) {
-		throw new Error( 'The Arabic draft is missing: copy ~/novawork-pro/docs/novawork-ar.po to build/i18n/novawork-ar.po.' );
+		throw new Error( 'The Arabic draft is missing: put it at build/i18n/novawork-ar.po (see bin/language.sh).' );
 	}
 	lang( 'ar' );
 	// A task whose title is English, in the Arabic workspace (mixed text).

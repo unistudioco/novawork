@@ -19,8 +19,9 @@ import { ic, icf } from './lib/icons.js';
 import { toast } from './lib/ui.js';
 import { enhance } from './views/select.js';
 import { mountTooltips } from './lib/tooltip.js';
+import { intlLocale } from './lib/format.js';
 
-const kit = Object.freeze( { Alpine, toast, ic, icf, enhance } );
+const kit = Object.freeze( { Alpine, toast, ic, icf, enhance, intlLocale } );
 
 window.novawork = window.novawork || {};
 window.novawork.admin = kit;
